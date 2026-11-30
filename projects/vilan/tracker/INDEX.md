@@ -103,6 +103,8 @@
 | [B768](items/B768.md) | The view-escape check accepts a view-capturing closure assigned through a `&mut` view to a closure-typed place, where the direct field store is refused | bug (checker, C16) | the integrator, 2026-11-27 (reviewing `keys-s3a`); pre-existing |
 | [B769](items/B769.md) | Native: a closure that writes through a captured scalar `&mut` view does not build (rustc E0070); JS is correct | backend defect (native) | lane `keys-s3a`, 2026-11-27; pre-existing |
 | [B770](items/B770.md) | Native: an enum whose payload holds its own type emits an unboxed Rust enum (rustc E0072); JS is correct | backend defect (native) | lane `keys-s3a`, 2026-11-27; pre-existing |
+| [B771](items/B771.md) | A list subscript whose index is a scalar view (`xs[i]`, `i: &usize`) checks clean, then panics on JS and does not build natively | checker gap + backend defect | lane `keys-s3b`, 2026-11-30; pre-existing |
+| [B772](items/B772.md) | MISCOMPILE (JS): `print(if c { Some(x) } else { None })` prints `None`; native is correct | miscompile (JS) | lane `keys-s3b`, 2026-11-30; pre-existing |
 
 ## C. Memory model
 
