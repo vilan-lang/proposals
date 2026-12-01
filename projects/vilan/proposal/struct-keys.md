@@ -209,6 +209,340 @@ Recommendation: no inferred root in this paper's stages. If key expressions turn
 
 ---
 
+### 3.8 A struct's fields as a typed family: `Key::fields<S>()` (S5, as built)
+
+*Added 2026-12-01 from stage S5's design note (lane `keys-s5`, off `next` @cb958911), after
+the integrator's review. It records what was built and measured; the spelling, and whether the
+derives move onto it, are the owner's to rule (§3.8.1, §3.8.7). Every probe ran on both
+backends.*
+
+#### 3.8.0 Summary
+
+`Key::fields<S>()` answers the tuple of `S`'s keys in declaration order,
+`(Key<S, F1>, .., Key<S, Fn>)`, each element EQUAL to — and emitted as — the literal
+`S.f_i`. Nothing new is declared anywhere: the compiler answers the call (as S4
+answers `shape_of<S>()`), so a program that never writes it pays nothing and emits
+what it did. Generic code walks a family it is HANDED:
+
+```
+fun fields_equal<S, T: (..: PartialEq)>(a: S, b: S, fields: (U in T: Key<S, U>)): bool {
+	for key in fields { if a[key] != b[key] { ret false; } }
+	true
+}
+fields_equal(x, y, Key::fields<Task>())
+```
+
+Everything in that function exists today: a mapped tuple of keys, the element bound
+`(..: PartialEq)`, a `for` over a family (body checked once), `s[k]` on an abstract
+`S`, arity 0 and 1 included. What does NOT exist is a way for a generic body over an
+abstract `S` to ask for `S`'s family itself (a bound "S is a struct whose field types
+are T"); §3.8.3 designs it and does not build it (a new compiler-answered trait and an
+inference rule: the stop condition for that part).
+
+#### 3.8.1 The spelling (the owner's to rule)
+
+The paper wrote `S::fields()`. The owner raised that a member every struct gains fills
+completion and invites collisions. Three spellings compared:
+
+| | (a) `S::fields()` | (b) `Key::fields<S>()` (built) | (c) a key-namespace form (`Task.*`, `Task.(..)`) |
+|---|---|---|---|
+| What completion gains | `fields` after EVERY `S::` (if the server lists compiler-answered members; it lists only declared ones today, so either it is invisible there or every struct's list grows by one) | nothing after `S::` or `S.`; `fields` after `Key::` only (not listed today, see below) | nothing after `S::`; a new item after `S.` among the field names |
+| Collides with | a user's own associated `fields` on `S` (inherent or trait-provided static), which MUST keep winning, so on such a struct the family is unreachable by this spelling; a blanket static `fields` likewise | nothing a user declares: `Key` is std's type. A program's own inherent `impl Key<..> { fun fields() }` would win (consistent: the program's member wins), and with it the family is unreachable by this spelling only in that program | a field named like the form if the form were a word (`Task.fields` IS the key of a field `fields`, so a word is impossible); a sigil cannot collide |
+| Can a user member hide it | yes, per struct, silently (the user's `fields()` answers whatever it answers) | only by writing members on std's `Key` itself | no |
+| Generic code over an abstract `S` | `S::fields()` needs a bound saying `S` has one (§3.8.3) | `Key::fields<S>()` needs the same bound | the same |
+| Cost when unused | one branch in the static-path refusal, nothing emitted | one branch in the static-path refusal, nothing emitted (`Key` is a prelude name; a program writing it loads `std::key` already, M211's seed) | NEW SYNTAX: a grammar, formatter and editor change — the stop condition, so design only |
+| Reads | `Task::fields()` | `Key::fields<Task>()`: the family is a family of KEYS, so it sits with `Key` the way S4's erased list sits with `AnyKey` (`AnyKey<Task>::all()`) | `Task.*` reads as "all of Task's keys" and is the tersest |
+
+Probed today: `Task::fields()`, `Key::fields<Task>()` and `Key<Task, i32>::fields()` all
+fail ("cannot find 'fields' in …"), so (a) and (b) change no accepted program; `S::fields()`
+on a type parameter fails "cannot access 'fields' on an unconstrained type parameter".
+
+Recommendation and what is built: **(b) `Key::fields<S>()`**. It adds nothing to any
+struct's namespace, cannot be shadowed by a struct's own member, sits beside the key
+type it answers, and is a thin layer: the spelling is ONE guard in the static-path
+resolution (`member_name == "fields"` on the bare `Key` head) that marks the accessor,
+and one call-site rule that reads the struct from the call's single type argument.
+Moving it to (a) is a different guard (any struct head, nothing else answering) and
+reading the struct from the head; to a std free function (`std::key::fields_of<S>()`)
+a guard on that function's entity. The family itself (`resolve_key_family_call`) is
+shared by all of them. (c) is new syntax and recorded only.
+
+Alternatives inside (b) considered and not taken: `Key::fields<S>()` declared in std
+with a placeholder signature as `Tuple::map` is (a std item costs every keyed program's
+check something — an impl row, M212 — and the signature would be a lie the compiler
+overrides anyway); a free function `fields_of<S>()` (needs an import or a prelude
+entry, and the prelude re-export alone does not load `std::key` without the seed
+learning a new name); a sibling of `AnyKey<S>::all()` (`std::key::erased` costs a tiny
+program +43 M instructions to import, and the typed family has nothing to do with
+erasure).
+
+Editor: `fields` is not offered after `Key::` and hovering `fields` in
+`Key::fields<Task>()` shows nothing (the accessor resolves to no declaration, as a
+compiler-answered member). Each element's hover is not reachable by position (the
+elements share the call's span). Nothing regresses (all three were errors before).
+Completion after `Key::` is a small follow-up if the owner wants it.
+
+#### 3.8.2 The surface and its type
+
+`Key::fields<S>()` where `S` is a struct type written with its arguments (`Task`,
+`Pair<i32>`, `Self` and `Pair<A>` inside an impl or a generic function):
+
+- **Type**: the ordinary tuple `(Key<S, F1>, .., Key<S, Fn>)`, unlabelled, in
+  declaration order. Each element IS the key literal `S.f_i`: equal to it (K3; identity
+  is by path), reaching the same place, emitted as the same hoisted constant on JS and
+  the same literal accessor natively.
+- **Two edges at arity 0.** The empty tuple's TYPE is not
+  writable (`()` in a type is refused: "the unit type is spelled `void`"), so an
+  empty family cannot be annotated; and an empty family carries no `S`, so a
+  generic function whose only `S`-bearing parameter is the family cannot infer
+  `S` from it (natively the build then refuses an unbound parameter): pass an
+  `S` value too, as `fields_equal` does, or write `f<Empty>(..)`.
+- **Arity 0 and 1 hold.** `Key::fields<Empty>()` is `()` and `Key::fields<One>()` the
+  one-slot `(Key<One, i32>)`. The tuple FAMILY machinery already admits both through a
+  `(..)` bound (spread parameters made 0- and 1-arity tuple values reachable before
+  this stage); probed: a `for` over `(U in T: Key<S, U>)` with `T: (..)` runs zero and
+  one times on both backends. What is arity two or more is std's `Tuple` TRAIT
+  (`keys()`, `map`, …: `impl type T: (2..) with Tuple`), which a generic walk does not
+  need.
+- **Generic structs** take their arguments as any type argument does:
+  `Key::fields<Pair<i32>>()`. `Key::fields<Pair>()` is refused, naming the arguments
+  (a family is one instance's). Inside `impl Pair<type A>`, `Key::fields<Self>()` and
+  `Key::fields<Pair<A>>()` are `(Key<Pair<A>, A>, Key<Pair<A>, A>)`; inside
+  `fun f<A>()`, `Key::fields<Pair<A>>()` likewise — the head is concrete, only its
+  arguments are parameters. R8 is untouched: a written family's keys equal the R8
+  literal (`keys_of<str>().0 == Pair.left`, probed).
+- **`[internal]` std fields** are left out where they are no member (outside std), as
+  `S.x` refuses them there and `AnyKey<S>::all()` skips them: `Key::fields<KeyPath>()`
+  is `()` (every std struct with a public and an internal field today holds a
+  resource, so no mixed case is reachable outside std to pin). Inside std the
+  family is every field.
+- **Refused by name** (each a ledger row): a type parameter (with the steer to take the
+  family as a parameter), an enum, a resource or a struct holding one (the key literal's
+  own reason), an external type, a tuple, `List`/`HashMap`/a scalar, a generic struct
+  without its arguments, zero or two type arguments, any value argument, and
+  `Key::fields` used as a value.
+- **Fields that are fine**: a tuple-typed field (`Shape.at: (f64, f64)` — the key
+  names the field; a key does not step INTO the tuple), a closure-typed field (R12), a
+  recursive struct (`Node { children: List<Node> }`).
+- `external` structs have no fields a key can name; refused as above.
+
+The default of the brief — "everything `std::tuple` does walks it with no new
+machinery" — holds for GENERIC code and not for concrete code. Over a CONCRETE tuple a
+`for` and a comprehension are refused today ("a tuple comprehension's source must be a
+mapped tuple"; grammar §3.5 records unrolling a concrete `for` as future work), and
+`map` is the comprehension. So a concrete walk goes through a generic function (one
+line), or the family is read positionally (`fields.0`). Unrolling a `for` over a
+concrete tuple would make `for key in Key::fields<Task>() { .. }` work in place; it is
+a language change of its own (it accepts refused programs; it changes no accepted one)
+and not this stage's.
+
+#### 3.8.3 Generic code over an abstract struct
+
+What works today (probed, both backends):
+
+- The family's type in a signature: `fields: (U in T: Key<S, U>)` with `T: (..)` — a
+  mapped tuple over a pack `T` (the field types) of keys rooted at an abstract `S`.
+  Inference binds `S` and `T` from a concrete family argument.
+- A per-field trait bound: the pack's element bound, `T: (..: PartialEq)`,
+  `T: (..: Debug)`; each element dispatches to its own impl (§5.9).
+- The walk: `for key in fields { .. a[key] .. }` — the body is checked once with `key:
+  Key<S, U>`, and `a[key]` on an abstract `S` is a place of type `U` (S1's subscript
+  admits a type parameter `S` the key is over).
+
+What does not:
+
+1. **A bound "S is a struct with a field family"**, so a body can ask for
+   `Key::fields<S>()` without a parameter. No bound says it; `S::fields()` on a type
+   parameter is "unconstrained".
+2. **A trait carrying the family.** `trait Fielded<S, T: (..)> { fun fields(): (U in T:
+   Key<S, U>); }` with `impl Two with Fielded<Two, (i32, str)>` is refused at the impl's
+   conformance check: "`Two`'s `fields` returns `(Key<Two, i32>, Key<Two, str>)`, but
+   `Fielded` declares `(U in T: Key<S, U>)`" — the mapped return is compared without
+   substituting the trait's arguments. Reproduced without keys (a mapped `Option<U>` return) on both backends: a defect,
+   filed as B779, not fixed here. With `Self` in place of `S` the template prints `Key<Fielded, U>`.
+
+Smallest additions, with a recommendation:
+
+- **(i) Pass the family (built; no addition).** Every consumer is written once as a
+  generic function taking `fields: (U in T: Key<S, U>)`; the caller (a derive's
+  one-line impl body) passes `Key::fields<S>()`. Cost: one argument. This is enough for
+  every derive (§3.8.5): a derive is per-struct anyway, so it knows `S`.
+- **(ii) A compiler-answered bound `S: Fields<T>`** (a std marker trait every
+  non-external, non-resource struct satisfies at `T` = its field types, answered by the
+  compiler like a tuple bound — containment, not an impl search, so no impl rows and no
+  M212 scan cost). Inside a body bounded by it, `Key::fields<S>()` types as `(U in T:
+  Key<S, U>)`. Needs: the trait in std, the bound check's answer, inference of `T`
+  from `S` at a call (`fields_equal(a, b)` binds `S`, and `T` follows from `S`'s
+  declaration — a functional dependency the solver does not have), and the
+  instance-time answer for each emitter. No new syntax, but a new kind of bound and a
+  new inference rule: the stop condition, so designed and not built.
+- **(iii) A field-pack type operator** (`fields_of S` as a type, the paper's recorded
+  `keyof` future work): new form of type; not recommended before (ii) shows a need.
+
+Recommendation: (i) now; (ii) only if a consumer appears that cannot be handed the
+family (none of the six derives, nor the store's diff, is such a consumer — each is
+generated per struct).
+
+#### 3.8.4 The laws
+
+- **F1.** `Key::fields<S>().i == S.f_i` for every position `i`, and `s[Key::fields<S>().i]`
+  reaches `s.f_i` (K3; pinned for read, write, `&mut`, a `[field_syntax]` door and a
+  store handle's `field`).
+- **F2.** Erased in order, the family is `AnyKey<S>::all()`: position `i`'s key erased
+  (`AnyKey<S>::of(k)`) equals `all()[i]`, and the lengths agree (pinned at a struct
+  with an internal std field too: both skip it).
+- **F3.** A struct with no nameable fields has the empty family `()`: an empty struct,
+  and outside std a std struct whose fields are all `[internal]`.
+- **F4.** The family of `Pair<A>` at `A = X` is the family of `Pair<X>` (an instance's
+  family is the declaration's, substituted); its keys equal across instances' paths as
+  R8 literals do (`Pair<i32>.left` and `Pair<str>.left` are the same step).
+
+#### 3.8.5 Representation and cost
+
+- **JS.** The call becomes a tuple literal whose elements are key literals, so each is
+  the one hoisted constant per distinct path the literal already is:
+  `Key::fields<Task>()` beside `Task.title` emits `[ $a, $b ]` and `$a` once.
+- **The walk on JS.** A `for` over a family is emitted per instance as a loop
+  over the positions with one arm per position; each arm reads its place
+  through the HELD key (`__key_at(a, key)`, the run-time step walk), because the
+  family is a value whose elements the body does not see. That is the run-time
+  cost §3.8.7 measures; a derive that knew its keys at the instance could read
+  `a[0]` directly, but only by unrolling at the call, which is new emitter work.
+- **Native.** Each element is the literal's `__key_literalN()`: a static path and two
+  non-capturing field projections (`KeyAccess::field(|s| &s.title, |s| &mut s.title)`),
+  R11 exactly. No dynamic walk (S4's `typed<F>()` walk is not involved).
+- **Unused.** No std item, no impl, no emitted line; the analyzer pays a `HashSet`
+  lookup per resolved call subject (empty set) and one string compare on the static
+  path's refusal arm. Measured in §3.8.7.
+
+#### 3.8.6 The consumers as generic code
+
+Worked, in the stage's pins (`tests/inference/field_family.rs`, native twin
+`field_family.vl`):
+
+```
+fun fields_equal<S, T: (..: PartialEq)>(a: S, b: S, fields: (U in T: Key<S, U>)): bool {
+	mut same = true;
+	for key in fields { if a[key] != b[key] { same = false; } }
+	same
+}
+
+fun debug_fields<S, T: (..: Debug)>(name: str, s: S, fields: (U in T: Key<S, U>)): str {
+	mut parts: List<str> = [];
+	for key in fields { parts.push(i"{key.name()}: {s[key].debug()}"); }
+	i"{name} \{ {parts.join(", ")} }"
+}
+```
+
+A derive becomes a one-line impl per struct: `impl Task with PartialEq { fun eq(self,
+other: Task): bool { fields_equal(self, other, Key::fields<Task>()) } }`. The macro
+still writes the impl (the opt-in is the derive), but the walk is code.
+
+Sketches:
+
+- **`Hashable`**: `T: (..: Hashable)`, fold `canonical_hash` over `s[key].hash()` per
+  key — needs a std combiner over a list of `Hash` (the derive today builds the JSON
+  text of the value; a field-wise fold must produce the same `Hash` or every hash, and
+  every map's order, moves: a wire/storage-visible change, so it is the owner's).
+- **`Json`**: `T: (..: Json)`, `key.name()` as the member name, `s[key].to_json()` as
+  the value; decode needs to BUILD an `S` from fields, which a family cannot do (no
+  constructor from keys; a `Default` then `s[key] = v` per field needs `S: Default`,
+  which the derive does not require). Encode is generic; decode stays a macro.
+- **`Wire`**: as `Json` by position (`key`'s index); decode the same obstacle.
+- **`Debug`**: as above (pinned).
+- **The store's diff**: per key, compare `old[key]` and `new[key]` and wake the field's
+  child; the node per field is what the derive generates, so the diff could be generic
+  over the family where `T: (..: StoreDiff)`; the store's child slot index is the key's
+  position, which a generic body reads through `key.path()`. Not built.
+- **Enums**: S5 is about struct fields. A derive over an enum walks variants and their
+  payloads; a variant family (`MaybeKey` per payload slot, per variant) is not designed
+  here, so the enum half of every derive stays a macro.
+
+The migration's cost and risk (measured for `PartialEq` in §3.8.7): compile cost (each
+derived struct still has its impl; the generic function adds one generic item, and each
+instance a monomorphization), emitted-code churn (every corpus golden with a derived
+`PartialEq` moves: the impl body changes from straight-line compares to a call), and
+run time (a walk through keys against straight-line field compares).
+
+#### 3.8.7 Measurements
+
+Release builds of `next` @cb9589111 (base) and the stage (tip), both over ONE std
+copy (`VILAN_STD`, `macro_std` beside it; the stage changes no std file), `vilan
+check` instructions, medians of five warm runs (the large app of three):
+
+| Program | base | tip | ratio |
+|---|---|---|---|
+| tiny, no keys | 254.447 M | 254.465 M | x1.00007 |
+| tiny with keys | 271.188 M | 271.199 M | x1.00004 |
+| tiny store | 1,272.065 M | 1,272.124 M | x1.00005 |
+| `examples/math` | 256.841 M | 256.856 M | x1.00006 |
+| `examples/watch` | 318.554 M | 318.566 M | x1.00004 |
+| `examples/ui-counter` | 1,699.659 M | 1,699.699 M | x1.00002 |
+| `examples/walkthrough` | 4,472.003 M | 4,472.827 M | x1.00018 |
+| the large app | 43,570.019 M | 43,585.348 M | x1.00035 |
+| tiny with `Key::fields` | does not check | 271.035 M | - |
+
+The emitted JS of tiny, tiny-with-keys, the tiny store, math, watch and walkthrough
+is byte-identical (ui-counter builds natively only); only the build caches' binary
+stamp differs.
+
+One derive, `PartialEq`, as the macro writes it against the generic form
+(`impl X with PartialEq { fun eq(self, other: X): bool { fields_equal(self, other,
+Key::fields<X>()) } }` over one `fields_equal`), on a small program (one struct of
+three fields) and a medium one (eight structs, 2 to 5 fields, nested three deep):
+half the comparisons equal (every field walked), half differing at the first field.
+
+| | small macro | small generic | medium macro | medium generic |
+|---|---|---|---|---|
+| `vilan check` (tip, M instr.) | 321.40 | 342.27 (x1.065) | 329.83 | 363.44 (x1.102) |
+| emitted JS (bytes) | 1,093 | 1,850 (x1.69) | 2,752 | 8,530 (x3.10) |
+| JS, ns per comparison | 4.0 | 14.75 (x3.7) | 7.75 | 104 (x13) |
+| native release, ns per comparison | 3.25 | 54 (x17) | 12 | 238 (x20) |
+
+Part of the check cost is `std::key` loading at all (a program that names a key
+pays about +16.8 M on a tiny program); the rest is the impls' generic instances.
+Taking `a: &S, b: &S` changes neither backend's run time materially (JS 15/96 ns,
+native 52/228 ns). By the emitted code: on JS each field read is the held key's
+step walk (`__key_at`) and each `eq` allocates the family array; natively each
+`eq` builds its family by cloning one `Key` per field (a `Vec` and two `str` per
+key) and reads through each key's function pointer. Not profiled further.
+
+Recommendation: do not migrate the derives onto this form. It is correct and
+general, and it costs 3.7x to 20x per comparison and 7 to 10 % more check on the
+programs measured. What would close the run-time gap is (a) a family that is a
+constant (hoisted once per instance, natively a `&'static` per key, as the literal
+already has `__key_literalN_lent`), and (b) a walk that, at an instance where the
+family is a known constant, reads `a.f` directly — an unrolled read the emitters
+would need to learn (the body is already unrolled per position; only the key's
+value is unknown to it). With both, the generic form would be the macro's
+straight-line code. Until then the derives' generated text is the faster code, and
+the gain S5 offers the derives is the one-walk-written-once property, not speed.
+
+#### 3.8.8 The integrator's review (2026-12-01)
+
+- **Cost, measured again.** The same two release binaries over one std copy, medians of
+  three: tiny x1.00006, tiny with keys x1.00005, `examples/walkthrough` x0.99992, the large
+  app x0.99985. The table's +0.018 % and +0.035 % on the two largest programs are within the
+  run-to-run spread; the unused cost is not distinguishable from zero.
+- **A defect fixed before the merge: the editor.** A family's elements are minted key
+  literals with the call's span and no member span, and the reference collector counted each
+  as a reference it could not locate, so taking a struct's family made every one of its
+  fields unrenamable. The analysis now hands the editor the minted elements and the collector
+  skips them, as it skips a keyed field-syntax read's minted argument. Pinned: references,
+  rename (the call's text is left alone, and the file checks clean after), hover, go to
+  definition and colouring on the call, and a mid-edit of the struct's name.
+- **A refusal reworded.** `Key::fields<Self>()` in a trait's default body said the trait "has
+  no fields a key can name"; it now takes the type parameter's steer, by the trait's name.
+- **Probed and unchanged:** a module-level `let` holding a family, a family in a closure and
+  in an `async fun`, destructuring, `then` from a family element, a struct with a field named
+  `fields` and one with its own `fields()` function, a struct declared in another module
+  (bare and module-qualified), a program's own struct named `Key` (not answered: the rule is
+  by the std type's identity), `import std::key::Key as K; K::fields<Task>()` (answered), and
+  a view type argument (`Key::fields<&Task>()` is `Task`'s family).
+- **Two defects found by the lane, filed, not fixed:** B779 (a trait method whose return is
+  a mapped tuple over a trait parameter is refused at every impl) and B780 (`for _ in items`
+  over a tuple family is refused where a named binder is accepted).
+
 ## 4. Representation and encoding
 
 **JS.** A struct is an array in field order, and a scalar view is already a `(base, key)` pair.
@@ -240,7 +574,7 @@ Recommendation: (a) (Q11). Rev 1's "an offset table; neither backend needs a key
 | **S2** | `[field_syntax]` on a library method (§3.5) | The optic and the lens's slots read `user.name`. The store's projections become one method |
 | **S3** | `MaybeKey<S, F>`: `Option` and variant steps, list and map steps, `get`/`view`/`change`/`put` | The optic's `some`/`entry`/`at`. The store's `StoreSome` and keyed `at` |
 | **S4** | `AnyKey<S>`: `parse`, `all`, `typed<F>`; a key on the wire by index | Mirrors, the lens over the wire |
-| **S5** | A struct's fields as a typed family: `S::fields()` maps each field to its own `Key<S, F>` | `PartialEq`, `Json`, `Wire`, `Hashable`, `Debug` and the store's diff as generic code |
+| **S5** | A struct's fields as a typed family: each field as its own `Key<S, F>` (written `S::fields()` in rev 2; built as `Key::fields<S>()`, the spelling the owner's to rule, §3.8) | `PartialEq`, `Json`, `Wire`, `Hashable`, `Debug` and the store's diff as generic code |
 
 S1 is the compiler work: a new expression form, one arm in subscript resolution, and a key representation in each emitter. S2 is a generalization of an existing analyzer rule. S3 is mostly S1's machinery again with a test before each descent.
 
