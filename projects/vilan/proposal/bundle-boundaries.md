@@ -1,5 +1,17 @@
 # Bundle boundaries — a function attribute that marks a fetch seam (M18)
 
+> **RULED 2026-12-04 (the owner): the design is accepted**, door (b) for
+> `View` and `void`, door (c) for the rest, door (a) refused (D3). Against
+> this paper's text: the spelling is `[chunk("name")]` with a bare `[chunk]`,
+> and no `[split]` attribute (§2.1, Q2); the placeholder is a SLOT, not a
+> `<vilan-boundary>` wrapper element (§3.2.1 and Q1 predate A99, which made
+> `when` a free function answering a slot; not probed); a trait `impl` method
+> is refused in the first version (Q3); `chunk_state` and `chunk_retry` ship
+> in the first version (Q4); the SSR flash is accepted (Q5); the oversized
+> chunk warning is later (Q6); the order is the report, then the attribute
+> and emission, then the lowering (Q7; slice 2 shipped as M20). The rulings
+> are listed on the tracker item M18. Not built.
+
 > **Status: DESIGN NOTE 2026-09-01 — pushed to the extremes at the owner's
 > request; recommendation awaiting a ruling.** Nothing here is built. The
 > owner's idea, verbatim intent: bundle splitting's key issue is finding the
