@@ -1,6 +1,6 @@
 # Revoke by value: one connection's mirror of one store (A175, A174 door 1)
 
-- status: PAPER 2026-11-03 (lane papers-56, Order 56; owner questions open; not built)
+- status: PAPER 2026-11-03 (lane papers-56, Order 56); RULED 2026-12-04, the owner: Q1 to Q5 as recommended; not built
 - item: A175 — `connection.revoke(store)` ends ONE connection's subscription to a
   store the service handed out, the client's mirror reading `Absent`, the wire open
 - lineage: A174 door 2 (`Connection::close`, archive.md:2674), `mirrored-store.md`

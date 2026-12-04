@@ -666,6 +666,23 @@ The owner: "Recommendations accepted for Q1-Q14." Each question's recommendation
 
 B711 is ready to queue by stage. B753 (a scalar view returned through `borrows`) was a prerequisite of S1's accessor and is fixed on `next` (2026-11-25). What it left is B758: a GENERIC view return used at a scalar is still wrong on JS, and `fun at<F>(s: &mut S, k: Key<S, F>): &mut F borrows s` is exactly that. B758 goes before S1, or S1 carries it. Update 2026-11-26: B758 is fixed on `next` (local): the scalar-ness of a bare view return is decided at the instance by caller and callee alike, pinned for the accessor's shape on both backends. B760 (native: no lifetime when a view return borrows one of two view parameters) is open and S1 may meet it.
 
+## 8b. Rulings (2026-12-04)
+
+The decisions the stages left open (S2b to S5, forty of them) were put to the owner and ruled. Each stage's list in the tracker item B711 stands as built, with these changes:
+
+| Subject | Ruling |
+|---|---|
+| The family's spelling | `Key::fields<S>()` stays (§3.8.1's (b)) |
+| The derives | Not migrated onto the family yet |
+| `print` and `dbg` of a key | Show the key as written, as `debug()` does (to build) |
+| `parse` of an entry the map's key type can never make | Refused (overrules S4's "parses and reaches nothing"; to build) |
+| A failed decode's placeholder | Stands; JS panics by name where a total one is used, as native does (to build) |
+| `Key::` completion and hover on `fields` | To build |
+| A written multi-step key past the per-step bound | Kept as the escape hatch, documented as the coarse path |
+| An entry step carrying the key's wire encoding | A later stage, on a consumer's need |
+| `for` over a concrete family | Not in these stages; wanted soon, as the tuple comprehension's unrolled `for` (B183) |
+| `[reactive(name = "..")]` on a struct field | Stays refused |
+
 ## 9. Rev 1 against the code
 
 | Rev 1 said | The code says |

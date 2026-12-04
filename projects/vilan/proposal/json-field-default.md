@@ -1,6 +1,6 @@
 # `[default(..)]` on a `[derive(Json)]` field (M174)
 
-- status: PAPER 2026-11-03 (lane papers-56, Order 56; owner questions open; not built)
+- status: PAPER 2026-11-03 (lane papers-56, Order 56); RULED 2026-12-04, the owner: Q1 to Q5 as recommended; not built
 - item: M174 — a struct that gains a `bool` or a number cannot read JSON stored
   before the field existed; M166 closed the `Option` half only
 - lineage: `validating-from-json.md` (I3, the derive's fallible decoder; a shipped
