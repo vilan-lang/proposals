@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The v0.57.0 seal on next @3d3e1f6c (the owner: "Do it", 2026-12-04, to the list that named the release): everything since
+# The v0.57.0 seal on next @8e0aa1da (pass 1 ran on 3d3e1f6c: every leg green but perf; 8e0aa1da adds the M213 bump rows and the harness anchor fix) (the owner: "Do it", 2026-12-04, to the list that named the release): everything since
 # v0.56.1 = the LSP and incremental work of 2026-11-17, four JS miscompile fixes, B753/B758, and the struct keys B711 S1-S5.
 # Base = vilan 0.56.1 (12b8f86a5). The INSTALLED toolchain is a build of next since 2026-12-04 (the owner: "Install from
 # next"), so the base is named explicitly: the released pair kept beside it as vilan-0.56.1 and vilan-lsp-0.56.1.
