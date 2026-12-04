@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-04",
+ "order": "the v0.57.0 cut",
+ "closes": [
+  {
+   "id": "B753",
+   "lane": "b753-view-return",
+   "commit": "603a32fb",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). A view return whose tail or `ret` names a place hands back the view of that place on both backends; the item's own entries hold the cause, the pins and the residue it named (B758, B760, both closed with it)."
+  },
+  {
+   "id": "B758",
+   "lane": "b758-generic-view-return",
+   "commit": "a40ae486",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). A generic view return instantiated at a scalar writes and reads its place on JS; pins in the item's entries."
+  },
+  {
+   "id": "B760",
+   "lane": "keys-s1b",
+   "commit": "29dc7b69",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). Native: a view return that borrows one of two view parameters emits its lifetime; fixed inside B711 S1b, where the key places needed it."
+  },
+  {
+   "id": "E371",
+   "lane": "e371-completion",
+   "commit": "6e83aed0",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). Member completion no longer offers a universal trait's methods on every value, and a blanket member's candidate is the impl a call reaches. A37 (`[gone]` on a trait member), the language-side answer to the same complaint, stays open and unqueued."
+  },
+  {
+   "id": "M211",
+   "lane": "m211-key-on-demand",
+   "commit": "e8a8b3c7",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). Option 2: a program that writes no key no longer loads `std::key` (about 2 % of a small program's check). LEFT, carried by M213 (the keys' remaining check cost, measured at the v0.57.0 seal): the `std::tuple` share (`TupleKey`'s impls, about 1.2 M per program, triggered by `.keys()`, which syntax cannot identify). The item's other notes were observations, not work: `self[Self.title]` is refused (`Self` is not a key root); the prelude table in `docs/spec/names.md` 4.7 omits `Key`, `dbg` and `dbg_stack`."
+  },
+  {
+   "id": "N212",
+   "lane": "integrator",
+   "commit": "6744ee9d",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). The pin is a wall-clock pin on Windows; CI green on every leg since, the Windows shards included. Left as the item said: a Windows runner that reads over the bound under load would be the next find."
+  },
+  {
+   "id": "M209",
+   "lane": "lspfix-58",
+   "commit": "0bac30ce",
+   "text": "SHIPPED in v0.57.0 (2026-12-04, tag on next fe4b95b4). (The close was written on 2026-11-18 by the integrator and never applied; applied at this sweep.) CAUSE AND HISTORY: each keystroke asked the package reach walk up to three times (the platform colour for the client and the server legs, `RootResolver` once more), each re-reading and re-parsing the 54 reached modules and probing about 958 import paths, with a failing realpath per candidate missing on disk: 0.61 to 0.66 G plus syscalls, 143 ms on the `lsp-context` line. No cache was ever lost: the walk was never cached (E113 added it, M104 a second asker), and the input grew (28 to 30 ms at Order 54; 93 to 105 ms once the exhibit carried lucide as a 636 KB module). FIX: `vilan_core::package_reach::ReachMemo`, keyed by the canonical entry and the package root, RECORDING EVERY QUESTION THE WALK ASKS WITH ITS ANSWER: each module's text and parsed import list (re-read every ask, re-parsed only when the bytes differ), each existence probe (the disk re-asked every time, the buffer overlay only after a buffer opened or closed), each canonicalization; the manifest and the buffer's own `[platform(..)]` declaration are still read fresh. `vilan check`'s unrecorded walk is unchanged. Six pins in `crates/vilan-lsp/src/platform_reach_tests.rs` (body edits walk once; an import typed in a sibling's buffer, a file created on disk, an unsaved buffer opened or closed and a manifest change each move the answer; a `[platform]` declaration is seen with no walk), four planted bugs each turning the right pins red. MEASURED on today's kolt: leaf keystroke 8.64 to 8.35 G, world mode 11.68 to 11.39 G, `lsp-context` 143 to 8-12 ms, the walk 655 M to 21 M in callgrind. Merged to next in the batch of 2026-11-18."
+  }
+ ]
+}

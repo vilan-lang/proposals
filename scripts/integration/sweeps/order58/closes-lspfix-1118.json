@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-18",
+ "order": "after Order 58",
+ "closes": [
+  {
+   "id": "M209",
+   "lane": "lspfix-58",
+   "commit": "0bac30ce",
+   "text": "CAUSE AND HISTORY: each keystroke asked the package reach walk up to three times (the platform colour for the client and the server legs, `RootResolver` once more), each re-reading and re-parsing the 54 reached modules and probing about 958 import paths, with a failing realpath per candidate missing on disk: 0.61 to 0.66 G plus syscalls, 143 ms on the `lsp-context` line. No cache was ever lost: the walk was never cached (E113 added it, M104 a second asker), and the input grew (28 to 30 ms at Order 54; 93 to 105 ms once the exhibit carried lucide as a 636 KB module). FIX: `vilan_core::package_reach::ReachMemo`, keyed by the canonical entry and the package root, RECORDING EVERY QUESTION THE WALK ASKS WITH ITS ANSWER: each module's text and parsed import list (re-read every ask, re-parsed only when the bytes differ), each existence probe (the disk re-asked every time, the buffer overlay only after a buffer opened or closed), each canonicalization; the manifest and the buffer's own `[platform(..)]` declaration are still read fresh. `vilan check`'s unrecorded walk is unchanged. Six pins in `crates/vilan-lsp/src/platform_reach_tests.rs` (body edits walk once; an import typed in a sibling's buffer, a file created on disk, an unsaved buffer opened or closed and a manifest change each move the answer; a `[platform]` declaration is seen with no walk), four planted bugs each turning the right pins red. MEASURED on today's kolt: leaf keystroke 8.64 to 8.35 G, world mode 11.68 to 11.39 G, `lsp-context` 143 to 8-12 ms, the walk 655 M to 21 M in callgrind. Merged to next in the batch of 2026-11-18."
+  }
+ ]
+}
