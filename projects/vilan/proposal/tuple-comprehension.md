@@ -1,5 +1,29 @@
 # The tuple comprehension — the suite question (B183, revision 2)
 
+> **RULED 2026-12-04 (the owner), over revision 2's "map and zip, and
+> nothing else".** The owner: "Tuple-comprehension would ideally have all
+> the bells and whistles that runtime structures like `List` have." Two of
+> revision 2's premises no longer hold on `next` @3d3e1f6c (probed, JS): a
+> tuple receiver resolves methods (`std::tuple::Tuple` has `len`, `keys`,
+> `entries`, `get` and `map`, and a user's `impl (i32, i32)` is called), and
+> `dyn` exists (`List<dyn Debug>` built from a tuple's elements runs). The
+> rulings:
+>
+> | # | Ruling |
+> |---|---|
+> | T1 | A CONCRETE tuple is unrolled: the comprehension, `.map` and `for` check and emit the body once per element, at that element's own type. Today all three are refused on a concrete tuple |
+> | T2 | The surface is `List`-named methods on `Tuple`, each a template over a closure LITERAL as `map` already is: `map`, `zip`, `for_each`, `fold`, `any`, `all`, `enumerate`, `rev`, `flat_map`; concatenation stays the spread `(..t, ..u)`. A closure held in a variable is refused, by name |
+> | T3 | `fold`'s accumulator has one type, fixed by the initial value, as `List::fold`'s has |
+> | T4 | An operation whose result size depends on run-time values (`filter`, `find`, `position`, `take_while`, `sort`, `dedup`) is not a tuple's: `to_list()` where every element has one type, then `List`'s suite; calling one on a tuple is refused with a message that names the bridge. Mixed elements are erased by hand (a `List<dyn Bound>` literal); a built-in erasing form is a later step. A same-arity tuple of `Option`s is a `map` and does not take the name `filter` |
+> | T5 | `=>` stays tuple-only: no comprehension over `List`, `Option` or `Result` (§R3.3 stands) |
+> | T6 | Arity surgery by a constant (`take(2)`, `skip(1)`, `chunk`, `windows`) is held for the variadic-generics work ([[B3]]) |
+>
+> Of §R8's questions: Q1 is overruled by T2 (enumerate and fold are built,
+> as methods; filter and chunk stay out, by T4 and T6); Q2 is UNROLL (T1);
+> Q3 is overtaken (the loop is refused today); Q4 is T5; Q5 is overtaken
+> (tuple receivers resolve methods); Q6 is built as `flat_map` (T2). Not
+> verified: the native backend. Not built.
+
 > **Status: PROPOSED 2026-09-03** (work order 26, lane b183-paper-2;
 > tracker item [[B183]]). Revision 1 (work order 24) is kept intact
 > below, from "# The tuple comprehension — widening a built form"
