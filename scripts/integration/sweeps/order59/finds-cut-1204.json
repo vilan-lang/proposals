@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "N213",
+   "section": "N",
+   "title": "A native test that waits on piped stdin hung a Windows CI shard for 36 minutes, and nothing would have ended it before the job's six-hour limit: `f153_a_for_over_the_key_stream_builds_on_both_backends` on the v0.57.0 release commit",
+   "kind": "CI (a hang with no kill; a flake behind it)",
+   "discussion": "found at the v0.57.0 cut, 2026-12-04: ci.yml run 47377559734 on next fe4b95b4, job `test (windows-latest, 1, 4)`; cancelled by hand at 57 minutes and re-run",
+   "status": "open",
+   "area": ".config/nextest.toml (the default profile's `slow-timeout`), .github/workflows/ci.yml (no `timeout-minutes` on the test jobs), crates/vilan-cli/tests/native_differential.rs (`f153_a_for_over_the_key_stream_builds_on_both_backends`), crates/vilan-rt-term (the key reader over a pipe on Windows)",
+   "body": "WHAT HAPPENED. The release commit changes versions only; the commit under it (8e0aa1da) passed the same shard in 29 minutes. On the release commit the shard's siblings finished in 19 to 26 minutes and shard 1 of 4 sat in `vilan-cli::native_differential f153_a_for_over_the_key_stream_builds_on_both_backends`: nextest printed `SLOW [>720s]` .. `[>2160s]` once a minute and never ended the test. Cancelled by hand, `gh run rerun --failed`.\n\nTWO DEFECTS.\n\n(1) No kill. The tiers in `.config/nextest.toml` that carry `terminate-after` end a hung test in 8 to 15 minutes; this test is in none of them, so the default applies (advisory only), and ci.yml's test jobs set no `timeout-minutes`, so a hang holds a runner until GitHub's six-hour limit. Fix: a `terminate-after` on the default profile (say 180 s x 5, which nothing but a hang reaches outside the tiers that already raise it) and a `timeout-minutes` on the test jobs (60 would be twice the slowest green shard). Pin: `release_scripts` or the nextest-config pin refuses a test job with no timeout.\n\n(2) The hang itself. The test writes a small file, pipes it to the program's stdin, and reads keys from `process::keys()` until `q`; it builds and runs the program once on JS and once natively. One of the two runs never returned on Windows. The file ends in `q`, so the program should leave on its own; the likely seats are the native key reader waiting on a pipe that has already closed (no end-of-input path on Windows), or the child held open by the harness (`run_on` has no bound of its own). Not reproduced: seen once, on 2026-12-04; earlier runs were not searched for it. First step: give `run_on` a bound that kills the child and prints which backend was running, so the next occurrence names its seat.\n\nNOT DONE: nothing is changed; the release was not held for it (the re-run decides)."
+  }
+ ]
+}
