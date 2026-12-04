@@ -113,6 +113,13 @@
 | [B778](items/B778.md) | Native: a field read by value through a view of a list element moves out of the reference (rustc E0507); JS is correct | backend defect (native) | lane `keys-s4`, 2026-11-30; pre-existing; most of native `AnyKey::parse`'s cost is the workaround |
 | [B779](items/B779.md) | A trait method whose return is a mapped tuple over a trait parameter (`fun wrap(): (U in T: Option<U>)`) is refused at every impl: the impl's concrete tuple is compared without the trait's arguments substituted | checker defect (trait conformance; both backends) | lane `keys-s5`, 2026-12-01; pre-existing; it is what stops a trait from carrying a struct's field family (B711 S5 §3.8.3) |
 | [B780](items/B780.md) | `for _ in items` over a tuple family (`T: (2..)`) is refused, "cannot iterate `T`", where `for item in items` is accepted | checker defect (the `for` over a family) | lane `keys-s5`, 2026-12-01; pre-existing; small |
+| [B781](items/B781.md) | `HashMap<dyn Hashable, V>` holds 4 entries for 5 distinct keys on JS (different types' hashes collide, B785), and the native backend refuses the same program in rustc (E0308) | defect (`dyn` map key; both backends) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B782](items/B782.md) | Native: `match &mut slot` on a `let` bound to a `&mut`-returning call is emitted as `&mut slot` on a non-`mut` Rust binding (rustc E0596); JS is correct | backend defect (native) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B783](items/B783.md) | A derive macro's generated `export impl` is refused with "`export` is a module-level item and cannot appear inside a body", while a hand-written one beside it is fine | defect (macro expansion placement) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B784](items/B784.md) | `bump(&mut first(pair))` is accepted: a `&mut` of a call result writes to a temporary and the write is silently dropped | checker gap (`&mut` of a non-place) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B785](items/B785.md) | `Hash` carries no type tag: `Id { n = 1 }`, `Other { m = 1 }` and `[1]` hash equal (a cause of B781) | defect (std::hash) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B786](items/B786.md) | `[internal]` is not enforced: user code can call `detached_nursery`, `settle_together`, `drain` and `subscriber_of` (J8 asks separately for a public handle) | checker defect (visibility attribute) | the optic spike, 2026-11-25; re-run 2026-12-04 |
+| [B787](items/B787.md) | The sync-closure diagnostic (`batch` given an async body) points into the std cache file, not at the user's call | diagnostic (error location) | the optic spike, 2026-11-25; re-run 2026-12-04 |
 
 ## C. Memory model
 
@@ -186,6 +193,7 @@
 | [F186](items/F186.md) | A development runtime for native programs: run them without the Rust toolchain in the loop, swap changed modules while state survives, so change-to-seen is near instant (the owner's idea: a 1:1 interpreter) | design (native development loop; the owner's proposal; paper + spike before any build) | the owner, 2026-11-17, answering MAP.md section 13.3: 'Improving compilation speed benefits development specifically. Release builds can be much slower ... Development can usually sacrifice execution speed for DX wins. Thus, perhaps a 1:1 interpreter would address this? Modules can be swapped on the fly while preserving state/memory.' |
 | [F187](items/F187.md) | The GPU UI has never run on a real GPU, on Windows or on macOS: a hardware run kit (a report switch in the host, a probe checklist, a runbook) for the owner's machines | verification (native UI; first real-hardware run) | MAP.md sections 8 and 14 item 5; the owner, 2026-11-17: 'just let me know when you're ready. My Windows and macOS machines are available'; native-ui.md §11.7 wrote out a Windows run that no record shows was done |
 | [F188](items/F188.md) | Two rough edges in every native build, seen preparing the hardware run: the emitted Rust has unreachable code after `process::exit` (warnings in every generated project), and the printed binary path lacks `.exe` on Windows | native backend polish (emitter; CLI output) | lane hw-58, 2026-11-17 (F187): `cargo check` of the generated `ui-counter` project for msvc and for aarch64-apple-darwin passes with two `unreachable_code` warnings from the emitter, not the target |
+| [F189](items/F189.md) | Native: `std::time::with_finally_async` is not emitted by the rust backend ("does not emit the host binding") | native backend gap (host binding) | the optic spike, 2026-11-25; re-run 2026-12-04 |
 ## G. Macros & const
 
 | ID | Title | Kind | Discussion |
@@ -209,6 +217,7 @@
 | [J4](items/J4.md) | Free-spawn lint | design | |
 | [J5](items/J5.md) | Async recorded opens — the deferred pair | feature | |
 | [J8](items/J8.md) | No public cancel handle reactive state can hold: `OwnedNursery` can't sit in a `Shared`, `detached_nursery()` is internal; and an `async ||` parameter silently runs outside the ambient nursery unless typed `context ambient_nursery` | std gap | kolt (2026-11-05) |
+| [J9](items/J9.md) | Cancelling a nursery from a child while the nursery's body is asleep aborts the program (`AbortError` on JS, "the program failed" natively) where the docs say the cancel is absorbed at the join | defect (async; both backends) | the optic spike, 2026-11-25; re-run 2026-12-04 |
 
 ## K. Web presence (site, playground, docs delivery) — NEW SECTION
 
