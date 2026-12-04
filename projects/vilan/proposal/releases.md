@@ -215,6 +215,12 @@ is proven. Homebrew tap alongside it.
 
 `.github/workflows/release.yml`, triggered by pushing a `v*` tag:
 
+> **RULED 2026-12-04 (the owner), not yet built (tracker L27):** the gate below
+> becomes a CHECK, inside `release.yml`, that `ci.yml` concluded green on the
+> tag's exact commit, instead of a second run of the same matrix. The lesson of
+> v0.32.0 stands and is what the check enforces: a release cannot proceed on
+> anything CI did not pass. Until L27 lands, the text below is what runs.
+
 1. **Gate**: the suite on **both CI platforms — ubuntu and windows, the
    same matrix `ci.yml` tests** — run with **exactly the command `ci.yml`
    runs** — `cargo nextest run --workspace`, plus the
