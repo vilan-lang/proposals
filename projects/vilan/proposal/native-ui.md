@@ -366,6 +366,15 @@ Frame times from a software driver are not meaningful. Real numbers need a
 run on Windows with the GPU, which I would ask the owner to do with a built
 binary.
 
+> **RULED 2026-12-04 (the owner), closing this section's open question** (and
+> the second half of Q12): the write-once surface is `std::ui`. It reaches the
+> browser through a DOM HOST first (the same host calls implemented over the
+> DOM, so selection, input methods, find and accessibility stay the
+> browser's), by a paper and a spike before sizing; the wasm canvas above stays
+> a later option for pixel parity. One surface on every host, or fenced by
+> name; the gate compares the element outline and the accessibility tree per
+> host. The web UI stays. The rulings W1 to W6 are on the tracker item F17.
+
 ## 9. Decisions (ALL RULED as recommended, 2026-11-10)
 
 Each recommendation below is a ruling, R1 to R16 by its question number. First
