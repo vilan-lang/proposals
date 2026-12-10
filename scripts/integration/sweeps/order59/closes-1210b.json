@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-10",
+ "order": "after v0.57.0",
+ "closes": [
+  {
+   "id": "F190",
+   "lane": "manifest-backend",
+   "commit": "34d72a00",
+   "text": "BUILT as option 1, the owner's own guess (\"Yes, build both\", 2026-12-10): `[package] backend = \"js\" | \"rust\"`. The backend is chosen once per command: the `--backend` flag when given (it overrides either way), else the addressed package's key, else JavaScript. The package is found the way project resolution finds it (a directory's manifest, the package that owns a file named on the command line, the enclosing one from the working directory), so `vilan run src/main.vl` takes the key too and a bare file with no manifest builds JavaScript as before. An unknown value is a manifest error in the flag's own words (one parser, `Backend::parse`). NOT BUILT, and why: a per-entry key. The native backend builds one entry and refuses every workspace, so a package with `[entry.<name>]` sections, or a `[project]` with a member, that asks for it is refused by name (the key and the manifest that wrote it are quoted; `--backend js` is named as the way out); what that leaves is F192. `vilan init`'s native template is F193. The refusals of `run --watch` and `run --inspect` name the key when it chose; the JavaScript backend's refusal of a native-only module names the key beside the flag; the split refusal names neither (follow-up dafe8f7b). The nine native examples declare the key and the examples gate holds them to it; schema, completion and six docs pages in the same commit. PINS: thirteen in `crates/vilan-cli/tests/workspace.rs` (bare build, no key, `js` said aloud, the flag both ways, unknown value, file mode, no path, bare file, entry sections refused, workspace member refused, `run --watch`/`--inspect`, a real native run and build), one in `std_surface.rs`, the schema pin; the lane reports each proven by a planted bug. REVIEWED by the integrator with a probe package outside the tree (native by key, JavaScript by flag, file mode from another directory, the watch refusal, the bad value). Suite on the merged tree: 12152 passed, 38 skipped; quick legs 4/4. On next LOCALLY at dafe8f7b; the push waits on the owner's word."
+  },
+  {
+   "id": "N215",
+   "lane": "manifest-backend",
+   "commit": "34d72a00",
+   "text": "FIXED at the root: every closed-key table warns on a key it does not read, at any depth, naming the table and the nearest known key when one is close (\"`[package]` has no key `defualt-entry` (ignored); did you mean `default-entry`?\"). Tables: `[package]`, `[library]`, `[library.layer.<name>]`, `[project]`, `[entry.<name>]`, `[build]`, `[[build.hook]]`, `[fmt]`, `[macro]` and every dependency table in both forms. Names the user chooses are never checked; `[lints]` and `[check]` still refuse. A warning, never an error. NO SECOND LIST: each table's keys are read off its struct's derived `Deserialize` (`serde_field_names`), `Dependency::Detailed` became a struct (`DependencyTable`) so its keys read the same way, and one pin holds the language server's listing and the editor schema to that set (it replaces N172's `[build]`-only pin). The CLI prints `warning: <path>: <message>`; the language server, which dropped a manifest's warnings, publishes each on the manifest. `[build] hmr` now warns. ESTATE: this repository's 33 manifests, the large app's 21 and the website's 1 read with 0 warnings. PINS: in `manifest.rs` (one per table, both dependency forms under all three sections, the far miss, the top-level near miss, never a retired section, the user's names, the closed sections), one in the language server; the lane reports each proven by a planted bug. On next LOCALLY at dafe8f7b; the push waits on the owner's word."
+  }
+ ]
+}
