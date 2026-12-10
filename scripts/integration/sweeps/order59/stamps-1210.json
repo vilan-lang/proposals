@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-10 (the integrator): ",
+ "stamps": {
+  "N205": "a third file the bump does not reach: the ROOT `THIRD-PARTY-NOTICES.txt` names the workspace's own crates with their version in one `Covers:` line, and v0.57.0 shipped it reading 0.56.1 for all seventeen. Nothing checks it (`third_party_notices` is name-level by design). Regenerated on next 29cdf7b1 with the serde_json bump (`cargo about generate --offline about.hbs`, CRs stripped); the cut should do the same after `bump-version.sh`."
+ }
+}

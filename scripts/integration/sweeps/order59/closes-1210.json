@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-10",
+ "order": "after v0.57.0",
+ "closes": [
+  {
+   "id": "N209",
+   "lane": "integrator",
+   "commit": "29cdf7b1",
+   "text": "CAUSE, the second of the item's three candidates: the runner label. Every cancelled run's `macos` job carries the annotation \"The configuration 'macos-14-arm64-us-default' is not supported\" (read on the runs of 2026-11-06, 2026-12-05, 2026-12-07 and 2026-12-09), so the job was never given a runner; 33 scheduled runs read `cancelled`, 2026-11-06 to 2026-12-09 (the item counted from 2026-11-10; the first was four days earlier). FIX: `runs-on: macos-latest`, as release.yml's builds ask for, and the time file begins with the OS version and the CPU so two nights can be told apart. VERIFIED by a dispatched run on next (48603184341): the `macos` job was given a runner and concluded success. The schedule runs from `main`, which holds the old file until it next catches `next`; the nightly reads `cancelled` until then. N211 (nothing compiles the GPU crates for macOS in CI) is untouched."
+  }
+ ]
+}
