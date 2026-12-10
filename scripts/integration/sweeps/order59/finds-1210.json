@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "id": "F190",
+   "section": "F",
+   "title": "A package cannot say it is native: the backend is a command-line flag only, so a `std::gfx` or `std::ui` app needs `--backend rust` on every `run`, `build` and `check`-adjacent command, and `[package] backend = \"rust\"` in `vilan.toml` is read by nothing",
+   "kind": "design -> build (manifest; CLI; S)",
+   "discussion": "the owner's first GPU app on Windows, 2026-12-10: he wrote `backend = \"rust\"` under `[package]`, it did nothing, and `vilan run .` refused the program until the flag was added; 'I didn't see a project level config option'",
+   "status": "open",
+   "area": "crates/vilan-core/src/manifest.rs (`Package`, `validate_package`, the entry sections), crates/vilan-cli/src/main.rs (the three `--backend` options and where `Backend` is resolved), vilan/docs/guide/native.md, the editor's manifest schema and completion",
+   "body": "TODAY. `--backend` is an option of `build`, `run` and the watch commands, default `js`. The manifest has `target` (`node`, `deno`, `bun`, `browser`, `none`) and nothing for the backend. A program that reaches `std::gfx` under the default is refused with a good message that ends \"Build it with `vilan build --backend rust`\"; nothing points at a setting because there is none.\n\nTHE QUESTION (the owner's). Where a package says it. Options:\n\n1. `[package] backend = \"rust\"` (and `[entry.<name>] backend`), the flag overriding it. It is the spelling the owner guessed without looking, which is evidence for it. RECOMMENDED.\n2. A `target` value (`target = \"native\"`). Fewer keys, but `target` today names a JavaScript host, and a native server and a native GPU app would both want it while differing in what they reach.\n3. Infer it: a package that reaches a native-only module builds natively with no setting. No ceremony, but the backend then changes with an import, and `vilan check` and the editor would need the same inference.\n\nWITH IT, whichever is chosen: the refusal message names the setting beside the flag; `vilan init` gains a native template that writes it; the native guide's first page shows it.\n\nPINS: a package with the key builds natively under a bare `vilan run .`; the flag overrides in both directions; an entry's key overrides the package's; an unknown value is refused naming the two that exist."
+  },
+  {
+   "id": "N215",
+   "section": "N",
+   "title": "An unknown key inside `[package]` is silently ignored: `backend = \"rust\"` there checks clean and changes nothing, where an unknown SECTION warns and an unknown `target` value is an error",
+   "kind": "defect (manifest validation; a misspelled or imagined key is never reported)",
+   "discussion": "found beside F190, 2026-12-10: reproduced with a three-line manifest under 0.57.0 (`vilan check .` says no errors, `vilan run .` runs on Node)",
+   "status": "open",
+   "area": "crates/vilan-core/src/manifest.rs (`Package` and the other tables without `deny_unknown_fields`; `Manifest::parse`'s warnings; `unknown_top_level_key_warns`)",
+   "body": "`LintsSection` and `CheckSection` refuse unknown keys (`deny_unknown_fields`). `Manifest::parse` warns on an unknown top-level section (pinned by `unknown_top_level_key_warns`), with the comment that unknown keys are ignored for forward compatibility. `Package` has neither, so a key nothing reads passes without a word: a typo (`defualt-entry`), a key from another tool, or a setting the user expects to exist.\n\nFIX, the general one: every table warns on a key it does not know, naming the nearest known key when one is close, the same way for `[package]`, `[library]`, `[project]`, `[build]`, `[fmt]` and each `[entry.<name>]`; a warning and not an error, which keeps an older toolchain reading a newer manifest. NOT VERIFIED: which of those other tables already warn; only `[package]` was tried. `[build] hmr` is pinned as ignored on purpose and should keep working, with the warning.\n\nPINS: one per table; the suggestion for a near miss; no warning for every key the schema lists (walk the editor's manifest schema so the two cannot drift)."
+  }
+ ]
+}
