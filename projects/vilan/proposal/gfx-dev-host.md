@@ -1,13 +1,16 @@
 # A JavaScript dev host for GPU-drawn apps
 
-Status: DRAFT 2026-12-14, nothing ruled. Tracker F197. Written at the owner's
-word ("Spike and paper") after his question of the same day: how far are we
-from JavaScript support for desktop rendering, so that hot swap, a debugger and
-the other tools of the dev loop exist for a GPU app. Section 3.5 (the loop)
+Status: RULED 2026-12-14. The owner accepted all twelve recommendations of
+section 10 ("Recs accepted"); they are rulings R1 to R12 by question number.
+R1 is conditional as written: the addon if the spike holds, the separate
+process otherwise. Tracker F197. Written at the owner's word ("Spike and
+paper") after his question of the same day: how far are we from JavaScript
+support for desktop rendering, so that hot swap, a debugger and the other
+tools of the dev loop exist for a GPU app. Section 3.5 (the loop)
 waits on a spike that is running on branch `gfx-node-spike` (`spike/gfx-node/`,
 not for merge); everything else is written from the source as of next
-@dafe8f7b. Section 10 lists the decisions in the order I would ask them, each
-with a recommended answer.
+@dafe8f7b. Section 10 lists the decisions in the order they were asked, each
+with the answer that was accepted. No slice starts before the spike reports.
 
 ## 0. The answer up front
 
@@ -304,9 +307,9 @@ one lane after it. S6 and S7 are independent of S5.
 - **deno and bun.** Both are in the `@process` family and both say they load
   N-API addons. Not verified; v1 is node only (Q11).
 
-## 10. Decisions
+## 10. Decisions (ALL RULED as recommended, 2026-12-14)
 
-Each with what I recommend. None is ruled.
+Each question with the recommendation the owner accepted; Qn is ruling Rn.
 
 - **Q1. Addon in the node process, or a separate host process?** Rec: the
   addon, if the spike shows a shared thread that holds the requirements of
@@ -320,7 +323,12 @@ Each with what I recommend. None is ruled.
   `vilan run .` and `vilan build .` stay native. `--backend js` on any command
   asks for the dev host by name. The alternative is a second manifest key
   (`dev-backend`), which I would add only if someone wants the opposite
-  default.
+  default. WITH IT, the owner's note at the ruling: a command that runs on a
+  backend other than the one the package or the flag named must SAY so, as an
+  info line and not silently ("`--watch` runs on the JavaScript dev host; this
+  package's backend is `rust`"), and the same for `--inspect`. That line is
+  part of S4, and the wider rule it is an instance of is tracker N216 (what
+  the CLI says while it works).
 - **Q4. Is a GPU app on node a dev tool only, or something to ship?** Rec: dev
   only in v1. `vilan build --backend js` of a GPU program is refused, saying
   that the JavaScript build of a GPU app is the dev host and `vilan run` uses
