@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "id": "F202",
+   "section": "F",
+   "title": "Window options left out of F198: fullscreen, always on top, the window icon, a monitor list, Windows 11 border colour and corners, `skip_taskbar` on an open window; and centring under a real X11 window manager ignores the frame",
+   "kind": "build (GPU host; more of what the window library has) + one bug to confirm",
+   "discussion": "the follow-ups named when F198 was built (2026-12-14); the border part is the rest of the owner's number 3 (\"Hiding window borders\")",
+   "status": "open",
+   "area": "vilan/std/src/gfx.vl (`WindowBuilder`, `Window`), crates/vilan-rt-gfx/src/host/options.rs (the `which` table of `__gfx_open_option` and `__gfx_window_set`), vilan/docs/std/gfx.md",
+   "body": "F198 shipped decorations, resizable, size limits, position, centred, skip taskbar, shadow, title, minimise, maximise, start-drag and start-resize. Not in it, each one more row in the same option table:\n\n1. FULLSCREEN (borderless on the current monitor; exclusive modes are a separate question).\n2. ALWAYS ON TOP (the library's window level: normal, always on top, always on bottom).\n3. THE WINDOW ICON, from RGBA bytes (the taskbar icon on Windows; ignored on macOS, where the icon is the application bundle's, and on Wayland).\n4. A MONITOR LIST: each monitor's position, size and scale, and which one a window is on. `centered()` needs none, but placing a window beside another or restoring a saved position safely does.\n5. WINDOWS 11 BORDER COLOUR AND CORNER STYLE (`set_border_color`, with none for no border; `set_corner_preference`). This is what removes the thin border of a DECORATED window on Windows 11, the remaining half of the owner's \"hiding window borders\"; an undecorated window already has none.\n6. `skip_taskbar` ON AN OPEN WINDOW (the library has `set_skip_taskbar` on Windows; F198 wired the open-time option only).\n\nA BUG TO CONFIRM: on X11 under a real window manager, `centered()` computes from the window's inner size before the frame exists, so the window sits off centre by the frame's size. Not observable under the virtual display (no window manager); to be checked on a real desktop. Windows and macOS centring are unverified for the same reason.\n\nNOTED, NO ACTION: on X11 the library rewrites the size hints on `set_min_size` / `set_max_size` even while the window is unresizable; the host works around it by holding the limits until the window is resizable again."
+  },
+  {
+   "id": "N217",
+   "section": "N",
+   "title": "Native build output, three leftovers from N216's first slice: runtime-crate warnings would show under a newer rustc; the runtime cache prints `vilan-rt v0.56.1` on a 0.57.0 tree; with no path argument the new lines print absolute paths",
+   "kind": "bug (CLI; native build; three small ones)",
+   "discussion": "found by lane cli-feedback while building N216 slice 1 (2026-12-14)",
+   "status": "open",
+   "area": "crates/vilan-cli/src/native.rs (the relay of cargo's output; the materialised runtime cache), crates/vilan-rt/Cargo.toml (its version field), crates/vilan-cli/src/main.rs (how a command with no path argument resolves and prints its paths)",
+   "body": "Since N216's first slice a native build passes cargo's output through as it runs.\n\n1. WARNINGS FROM THE RUNTIME CRATES. The emitted crate silences warn-level lints, but the runtime crates it depends on by path are not capped. None warn under the pinned rustc; a developer on a newer rustc could see warnings about code that is not theirs. Cap lints for the path dependencies (cargo's own flag for it, or the profile) and pin it.\n\n2. THE RUNTIME'S VERSION. The materialised runtime cache prints `Compiling vilan-rt v0.56.1` while the tree is 0.57.0. The sources are identical (the cache's content hash ignores the version field), so it is cosmetic, but it is now printed on every cold build. The runtime crates' version fields were not bumped at the 0.57.0 cut: add them to the release checklist's version bump.\n\n3. ABSOLUTE PATHS. With no path argument, the backend line and the `Running ..` line print absolute paths, because that is how the CLI resolves the manifest it found; with a path argument they are relative to it. They should read relative to the working directory in both cases."
+  }
+ ]
+}
