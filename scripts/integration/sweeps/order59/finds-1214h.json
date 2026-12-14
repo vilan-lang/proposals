@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "id": "E377",
+   "section": "E",
+   "title": "The editor's \"Add `auto` type\" action and the `[check] auto` opt-in still skip a type that needs an import, though filling a written `auto` now adds it (B789)",
+   "kind": "bug (editor and check; auto annotations; the import planning must be shared)",
+   "discussion": "found by lane auto-import while fixing B789 (2026-12-14)",
+   "status": "open",
+   "area": "crates/vilan-core/src/analyzer/auto_annotations.rs (`PlannedImports`, the per-file plan that stops two fills importing different declarations under one name), crates/vilan-lsp/src/document.rs (the add-`auto` action), the `[check] auto` warnings, E278's \"Ascribe this stage\" action (which still never imports, by its own earlier ruling)",
+   "body": "B789 made the fill of a written `auto` add the imports its type needs, planned per file so that two fills in one run cannot import different declarations under the same name. Two neighbours were left on the old rule and still treat such a type as unwritable:\n\n1. The editor's \"Add `auto` type\" action on an unannotated function or binding.\n2. The `[check] auto` opt-in warnings (\"this could carry an `auto`\").\n\nExtending them needs ONE planning pass shared with the annotation check, or an added `auto` and a filled one could each import a different `Square` under one name.\n\nE278's \"Ascribe this stage\" keeps \"qualify, never import\" (B570 Q7); B789 amended that ruling for `auto` alone. Whether E278 should follow is the owner's call."
+  },
+  {
+   "id": "E378",
+   "section": "E",
+   "title": "`vilan check --fix` leftovers around `auto`: a fill that makes a signature too long leaves the file unformatted; a second `import a::{ .. }` line is added beside a brace set that holds an alias; `--fix`'s help does not mention `auto`",
+   "kind": "bug (CLI fix; three small ones)",
+   "discussion": "found by lane auto-import while fixing B789 (2026-12-14); the first predates it",
+   "status": "open",
+   "area": "crates/vilan-cli/src/fix.rs (`apply_auto_rewrites`), crates/vilan-core/src/formatter.rs (`insert_import`, `edits_with_imports`), the `check --fix` help text in crates/vilan-cli/src/main.rs",
+   "body": "1. LONG FILLS. A fill that pushes a signature past the line width leaves the file non-canonical, so a project that gates on `vilan fmt --check` goes red after `--fix`. Only the import block is reprinted today. Predates B789. Either reprint the touched item or say in the fix's summary that `vilan fmt` is owed.\n\n2. ALIASED BRACE SETS. `insert_import` will not merge into a brace set that holds an aliased member (`import std::ui::{ row as r, .. }`), so it adds a second `import std::ui::{ .. }` line. The result passes `fmt --check`, so it is cosmetic.\n\n3. HELP. `vilan check --fix`'s help text lists what it fixes and does not mention `auto` at all.\n\nAlso noted, no action needed: the editor reprints imports with default `[fmt]` options, which is safe because it only reprints when the file is already canonical under them."
+  }
+ ]
+}
