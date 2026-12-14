@@ -6,11 +6,14 @@ R1 is conditional as written: the addon if the spike holds, the separate
 process otherwise. Tracker F197. Written at the owner's word ("Spike and
 paper") after his question of the same day: how far are we from JavaScript
 support for desktop rendering, so that hot swap, a debugger and the other
-tools of the dev loop exist for a GPU app. Section 3.5 (the loop)
-waits on a spike that is running on branch `gfx-node-spike` (`spike/gfx-node/`,
-not for merge); everything else is written from the source as of next
-@dafe8f7b. Section 10 lists the decisions in the order they were asked, each
-with the answer that was accepted. No slice starts before the spike reports.
+tools of the dev loop exist for a GPU app. Section 3.5 (the loop) is written from a spike, branch `gfx-node-spike`
+@75172990 (`spike/gfx-node/`, not for merge), run on Linux under a virtual
+display; its Windows run on real hardware is still owed (a kit is in the
+spike, `windows-kit/`) and R1 is not final until it is in. Everything else is
+written from the source as of next @dafe8f7b. Section 10 lists the decisions in
+the order they were asked, each with the answer that was accepted. S1 (the
+host split) is needed by either design and starts once the window options
+(tracker F198) have landed in the same files; S2 waits for the Windows run.
 
 ## 0. The answer up front
 
@@ -32,9 +35,12 @@ What it is not: a second renderer, a second layout engine, or a port of
 That is the property that makes "it worked in the dev loop" mean something for
 the native build.
 
-The one thing not known is whether node's loop and the window system's loop
-can share the main thread well enough (section 3.5). If they cannot, the
-fallback is the same crate as a separate host process that node talks to.
+The one thing that was not known was whether node's loop and the window
+system's loop can share the main thread. The spike says yes on Linux, with
+every requirement met and an idle window costing nothing (section 3.5). Windows
+is read from the window library's source and waits for a run on real hardware.
+If that run fails, the fallback is the same crate as a separate host process
+that node talks to.
 
 ## 1. What a dev loop needs
 
@@ -156,7 +162,7 @@ native one does: install the host before anything opens a window, run the
 program inside the host's loop, and end when the last window closes. How that
 is spelled depends on section 3.5.
 
-### 3.5 The loop (PENDING THE SPIKE)
+### 3.5 The loop (from the spike; Windows and macOS not yet run)
 
 Today the window system's loop owns the main thread for good and runs the
 program in turns inside it. That gives the three properties native-ui.md R8
@@ -164,30 +170,85 @@ was ruled for: an idle program costs no CPU; a resize is recorded, the program
 runs and the frame is presented inside the one handler, so a resized window
 never shows a stale frame; nothing crosses threads but a wake.
 
-Under node the main thread is node's. The candidates:
+Under node the main thread is node's. The spike built three designs as an
+addon in a stock node (24.2, unpatched, nothing embedded) and measured each
+under a virtual display with software Vulkan, twice, on a loaded machine (so
+the wall-clock figures are noisy; the CPU figures and the counts are firm):
 
-- **A. JavaScript pumps** the window system's loop from a timer. Simple, and
-  how existing window bindings for node work. An idle window costs the polling
-  rate.
-- **B. node's loop pumps it** through handles of the addon's own on that loop,
-  woken by the display connection where the platform has one to watch.
-- **C. The window system's loop is primary** and runs node's from inside it.
-  Likely not open to a plain addon.
-- **D. A separate host process.** No shared thread at all, and the window
-  survives a restart of the program for free. The cost is that the hundred
-  host calls stop being calls: text measurement and every layout query
-  becomes a round trip.
+- **A. JavaScript pumps** the window system's loop from a timer.
+- **B. node's loop pumps it**: the addon puts its own handles on node's loop
+  (a poll on the display connection's descriptor, a prepare handle for what
+  the libraries read behind it, a timer for deadlines) and calls into
+  JavaScript through a callback scope.
+- **C. The window system's loop on top**, running node's loop from inside it.
 
-What the spike has to show for the chosen one: JavaScript stays responsive
-with a window open; events reach callbacks promptly; the idle cost; frame
-pacing under animation; a resize without stale frames; when promise
-continuations run relative to the frame; that a breakpoint freezes the window
-and it recovers; that the process exits with the last window. It runs on Linux
-under a virtual display here, is answered from the window library's source for
-macOS, and comes with a kit for the owner to run on Windows, where the modal
-resize loop is the hard case.
+| Requirement | A | B | C |
+|---|---|---|---|
+| JavaScript stays responsive (a 10 ms timer; a TCP echo) | late by 0.35 ms; 0.5 ms | late by 0.14 ms; 0.54 ms | timers fire, but no promise continuation ever runs |
+| A click reaches its callback, which draws and presents | 1.4 to 2.0 ms median | 0.41 ms median, 1.0 ms at the 95th percentile | not measured |
+| Idle CPU over 30 s | 1.2 % (it polls: 7,272 pumps) | 0.00 % (one pump, no wakes) | 0.00 % |
+| A 60 Hz animation, 5 s | 17.3 ms median | 16.5 ms median, 18 ms at the 95th percentile | not paced |
+| Resize with the animation running | 10 of 10 drawn inside the handler, none at a stale size | the same; the new-size frame 5 to 11 ms after the request | not run |
+| Promise continuations run before the frame is presented | never (they run after the pump returns) | always (2,457 of 2,457) | never |
+| A breakpoint held 1.5 s, then resumed | recovers | recovers (62 frames in the next second; a click made during the pause is delivered) | not run |
+| Closing the last window ends node; a throw is a node error | yes; exit 1 with the stack | yes; exit 1 with the stack at the throw | returns |
 
-This section is rewritten when the spike reports.
+**B is the design.** It is the only one that meets all eight, it is the
+fastest path from an event to a callback, and an idle window is completely
+quiet. A works but polls, and it cannot run promise continuations before the
+frame, which is the parity hazard section 5 names. C cannot work from a plain
+addon: the program's main script already runs inside node's own callback
+scope, so nothing nested under it ever reaches the level at which node drains
+promise continuations.
+
+The separate process (D) was not needed and was only costed: each of the
+hundred host calls would be a pipe round trip, tens of microseconds against
+well under one in process, and text measurement is called in bulk.
+
+What the spike could not show, and what is expected instead:
+
+- **No display pacing under the virtual display.** There is no vsync there;
+  the 60 Hz figures are paced by a clock. Real pacing is for the Windows run.
+- **Windows (read from the window library's source, not run).** Window
+  messages cannot wake node's loop, so B needs a short timer while a window is
+  open: measured here in that shape at 0.5 % idle CPU with a 4 ms timer. A
+  resize drag runs in the system's own modal loop INSIDE one pump: the resize
+  and the repaint reach JavaScript synchronously, so frames should stay in
+  step, and promise continuations still drain. But node's own timers and
+  sockets do not run until the drag ends. The native host freezes the same way
+  during a drag today; it matters more here because the program's `await`s are
+  node's.
+- **macOS (source only, unverified).** The same timer as Windows. The library
+  warns that drawing outside its handler during a live resize gives artifacts,
+  so redraws must stay inside the handler, as B has them.
+
+Three rules for the real build that came out of it:
+
+1. **The frame callback must not ask for the next frame itself** in a way that
+   blocks node's loop on the display: each turn of node's loop then costs a
+   frame, and an unpaced run pushed a socket round trip from 0.5 ms to 8 ms.
+   Pace from the display's frame event or a clock.
+2. **Never run node's loop from inside an addon call** (that is C), and never
+   drop the window system's loop (the library allows one per process).
+3. **Redraws stay inside the window library's handler.**
+
+The stretch goal also ran: with one switch the spike draws through the real
+crate (its window renderer, scene, text, and an element tree with layout and
+hit testing) under node, unchanged. Idle 0 %, every resize in step, 20 of 20
+clicks routed to the element's handler. What it had to reach around is the
+list for S1:
+
+1. `host` is always compiled in, and its loop assumes it owns the main thread.
+   Split it into the state the host functions share and a loop driver that can
+   be replaced (the native one; node's).
+2. The translation of window events into the element tree's input lives in
+   `host` and is private. It moves out.
+3. The host's clock is private (press times went in as zero).
+4. The text scale is private.
+5. The crate re-exports the window library but not the GPU library, so a
+   second crate must match its version by hand.
+6. The crate forbids `unsafe`; the binding to node needs it, so the binding is
+   its own crate.
 
 ## 4. The dev loop, in stages
 
@@ -278,7 +339,7 @@ shipped app and the docs should say so.
 
 | Slice | What | Exit test |
 |---|---|---|
-| S0 | The spike | Section 3.5 rewritten with numbers; Q1 answerable |
+| S0 | The spike (done on Linux; the Windows run owed) | Section 3.5 rewritten with numbers; Q1 answerable |
 | S1 | Split `src/host/`: the host proper behind the two-function interface | Native unchanged: goldens byte for byte, the GPU leg green, no new dependency |
 | S2 | The addon, `__gfx_*` first | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
 | S3 | `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
@@ -292,12 +353,17 @@ one lane after it. S6 and S7 are independent of S5.
 
 ## 9. What I am least sure of
 
-- **The loop**, on Windows and macOS. Section 3.5. It is the reason the spike
-  comes first.
+- **The loop on Windows and macOS.** Linux is measured (section 3.5). Windows
+  is expected to work from the library's source and waits for the owner's run
+  of the kit; macOS is unverified and has no machine to run on here.
+- **node frozen during a resize drag on Windows.** Frames keep coming, but a
+  program awaiting a timer or a socket stalls until the drag ends. Probably
+  acceptable for a dev host; to be seen in the Windows run.
 - **Microtasks.** Native runs the program to idle inside a turn and then
-  presents. Node drains promise continuations at points the addon does not
-  fully control. A program whose frame depends on an `await` inside an event
-  handler could present one frame late on the dev host and not natively.
+  presents. With design B the spike saw promise continuations run before the
+  present every time. What is not yet shown is a continuation that waits on
+  node's own loop (a timer, a file read) inside an event handler: natively
+  that is a later turn too, so it should match, and it gets a parity pin.
 - **Accessibility under node.** The adapter is the same code, but whether the
   system's accessibility API accepts a tree from a process named `node` the
   same way on each platform is untested.
@@ -314,7 +380,8 @@ Each question with the recommendation the owner accepted; Qn is ruling Rn.
 - **Q1. Addon in the node process, or a separate host process?** Rec: the
   addon, if the spike shows a shared thread that holds the requirements of
   section 3.5 on Linux and gives no reason to doubt Windows; otherwise the
-  separate process on every platform.
+  separate process on every platform. AFTER THE SPIKE: the addon, design B.
+  Linux holds all eight requirements; Windows is the one open check.
 - **Q2. How the addon is built.** Rec: from Rust against N-API, prebuilt by
   the release workflow, one per platform. Not `node-gyp`.
 - **Q3. Which commands use the dev host for a package that declares
@@ -341,7 +408,13 @@ Each question with the recommendation the owner accepted; Qn is ruling Rn.
   join when the release builds the addon for them (S5).
 - **Q8. The new dependencies.** Rec: accept the N-API binding crates, pinned,
   in the GPU crate family's notices gate; named in the paper's next revision
-  with their licences once the spike has chosen between them.
+  with their licences once the spike has chosen between them. AFTER THE SPIKE:
+  none may be needed. The spike declares the N-API and libuv functions it
+  calls by hand and looks them up in the host process at load, so it links
+  against nothing of node's and needs no import library on Windows. A hundred
+  hand-written bindings want a small generator or macro of our own; whether a
+  binding crate is worth it instead is decided in S2 and comes back as a
+  question only if the answer is yes.
 - **Q9. Which node versions.** Rec: the toolchain's existing floor, stated as
   an N-API version in the addon and checked at load with a message that names
   both.
