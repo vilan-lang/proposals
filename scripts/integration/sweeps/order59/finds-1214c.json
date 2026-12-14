@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "E374",
+   "section": "E",
+   "title": "The opening tag of a typed element is not highlighted as a tag: `<column style(..)>` paints `column` as a function and `style` as a method, while `</column>` paints as a tag",
+   "kind": "bug (language server; semantic tokens; typed elements; reproduced, fix on a branch)",
+   "discussion": "the owner's GPU app, 2026-12-14 (screenshot and a snapshot of the file): a `std::ui` element written with tags",
+   "status": "open",
+   "area": "crates/vilan-lsp/src/document.rs (`semantic_tokens`: the markup pass and the sweep that keeps one token per span; `collect_markup_spans`)",
+   "body": "REPRODUCED by asking the server for the tokens of the owner's three lines (next @dafe8f7b): the open tag's `column` came back `function`, its head item `style` came back `method`, and the closing tag's `column` came back as the tag kind. `<row>` with no head items was a function in its open half too.\n\nCAUSE. The markup pass paints tags and attribute names from a raw parse and removes the one analyzed token it knew would collide: the web lowering's scaffolding reference, which keeps a wide `<tag` span. A TYPED element (native-ui.md section 12) lowers differently: the tag becomes a call of its `[element]` function and each head item a method of what that returns, so the analyzed stream holds a reference on exactly the tag's name and exactly the item's name. Two tokens on one span; the sweep keeps the first pushed, which is the analyzed one. The closing tag has no reference, so it alone was right.\n\nFIX (branch `tag-tokens`, one commit off next): an analyzed token on a span the markup paints (a tag's name, a head item's name) is dropped, as the scaffolding token is. A typed element then reads like a web one: the name a tag in both halves, an item's name an attribute. The expression inside an item's parentheses, an expression child, and the same chain written as calls keep their own kinds.\n\nPINS (six, on a builder of their own so they do not move with `std::ui`): the tag in both halves; head items with and without a value; a self-closing element; an item's value and an expression child keep their tokens; the call spelling is still a function and its methods; a multi-line head paints what a one-line head paints. The first three and the last go red with the fix removed; the other two guard against the fix claiming too much.\n\nVERIFIED on the owner's snapshot with the rebuilt server: all three lines now answer the tag kind for the names and the attribute kind for `style`. The language server's test binary: 1212 passed. NOT YET: merged to next (it lands with the batch of 2026-12-14), and seen in the editor itself."
+  }
+ ]
+}
