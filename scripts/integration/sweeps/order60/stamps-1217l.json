@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-17 (the integrator): ",
+ "stamps": {
+  "F197": "S3's FIRST WINDOWS RUN: the app animated, typed and scrolled, then HUNG at its close. The frozen process's stack (read from a small dump the owner took) showed node's main thread asleep in its own loop with 529 ms to go: the text input's caret timer, which a close does not stop, kept node running; and winit only POSTS the message that destroys a window, which nobody pumped any more, so the window stayed. No Linux test could see it: the virtual display has no window manager, so no window there is ever focused and no caret blinks. With the focus given by the test driver it hung on Linux every time. FIXED on gfx-addon-ui: element timers stop holding node's loop once the last window is closed, and on Windows one more pump lets the window go. A new pin also found that on Linux NO window worked after the last one had closed (winit's X11 loop cannot be pumped again once told to exit): the host's handler has a form for pumping drivers that never tells it to (`Shell::pumped`). The same leftover timer natively, with two windows: B792. A second kit is being built."
+ }
+}

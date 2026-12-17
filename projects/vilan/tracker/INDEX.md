@@ -120,6 +120,7 @@
 | [B786](items/B786.md) | `[internal]` is not enforced: user code can call `detached_nursery`, `settle_together`, `drain` and `subscriber_of` (J8 asks separately for a public handle) | checker defect (visibility attribute) | the optic spike, 2026-11-25; re-run 2026-12-04 |
 | [B787](items/B787.md) | The sync-closure diagnostic (`batch` given an async body) points into the std cache file, not at the user's call | diagnostic (error location) | the optic spike, 2026-11-25; re-run 2026-12-04 |
 | [B790](items/B790.md) | A call argument's parameter type never reaches an `if` or `match` written in that argument as its expected type: `take(match c { true => 2, false => 1 })` is refused for an `f64` parameter, and two struct arms are refused for a `dyn` parameter | bug (inference; expected types at argument positions) | found by lane literal-arms while fixing B788 (2026-12-14); the second, separate cause behind the owner's report |
+| [B792](items/B792.md) | Closing one of several windows while a text input in it has the keyboard leaves that input's caret timer running for as long as the program does | bug (std::ui; a wasted wake, twice a second) | read from the code while fixing the node dev host's freeze, 2026-12-17; not measured |
 
 ## C. Memory model
 

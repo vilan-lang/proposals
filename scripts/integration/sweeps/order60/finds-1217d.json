@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "B792",
+   "section": "B",
+   "title": "Closing one of several windows while a text input in it has the keyboard leaves that input's caret timer running for as long as the program does",
+   "kind": "bug (std::ui; a wasted wake, twice a second)",
+   "discussion": "read from the code while fixing the node dev host's freeze, 2026-12-17; not measured",
+   "status": "open",
+   "area": "vilan/std/src/ui/kit/editing.vl (`restart_blink`), crates/vilan-rt-gfx/src/host_proper/shell.rs (`close_windows`)",
+   "body": "THE CARET's timer stops when the input loses the focus, is disabled, or its window loses the keyboard (`on_window_focus`). A window that is CLOSED tells its tree nothing: its slot is removed with whatever events it still had, so no change of focus arrives and the timer repeats. With one window it does not matter natively (the close ends the program). With two or more, each window closed with a focused input leaves two wakes a second, which breaks the rule that an idle program wakes for nothing, and keeps the tree alive.\n\nThe node dev host met the same timer as a hang (F197): there it kept the process running after the last close. Fixed on the host's side only.\n\nOPTIONS. (a) The host tells the mounted tree `FocusChanged(false)` as it closes the window. Small, and true. (b) The window's close stops every timer of the tree mounted in it: wider, and a tree may be mounted again elsewhere. Rec: (a), with a pin that counts wakes after one of two windows closes."
+  }
+ ]
+}
