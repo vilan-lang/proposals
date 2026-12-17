@@ -209,6 +209,7 @@
 | [F201](items/F201.md) | No tray icon, and no app that lives without a taskbar or Dock entry: a GPU app cannot sit in the notification area with a menu, or run with its windows hidden | design -> build (new std surface; a new dependency; differs per platform; paper first) | the owner, 2026-12-14, number 5 of nine ("Adding the application to the tray") and the application half of number 4 ("Hiding the application/a window from the taskbar") |
 | [F202](items/F202.md) | Window options left out of F198: fullscreen, always on top, the window icon, a monitor list, Windows 11 border colour and corners, `skip_taskbar` on an open window; and centring under a real X11 window manager ignores the frame | build (GPU host; more of what the window library has) + one bug to confirm | the follow-ups named when F198 was built (2026-12-14); the border part is the rest of the owner's number 3 ("Hiding window borders") |
 | [F203](items/F203.md) | Shrinking a window on Windows shows a black bar, and on two axes a see-through corner: the smaller frame is on screen before the window is smaller | bug (GPU host; Windows; live resize) | reported by the owner with two screenshots, 2026-12-17 |
+| [F204](items/F204.md) | Growing a window on Windows, a frame is still now and then one step late: draw the new size before the window takes it | quality (GPU host; Windows; live resize) | the owner's layer-coloured runs, 2026-12-17; his aim: seamless resizing out of the box |
 ## G. Macros & const
 
 | ID | Title | Kind | Discussion |

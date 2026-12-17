@@ -1,0 +1,7 @@
+{
+ "prefix": "- 2026-12-17 (the integrator): ",
+ "stamps": {
+  "F203": "THE LAYER-COLOURED RUNS (owner, Windows, 280 Hz, shaking the corner). (1) The real fix at 193bbcedb: the desktop flashes through, rare, seen when dragging by the TOP LEFT corner. (2) Coloured: the area outside the frame often when growing, never when shrinking; the desktop, rarely; the backdrop's own colour never reported. (3) Present without waiting: the same as 2. (4) Wait for the compositor (`DwmFlush`) at the end of each step: NO flicker, and the area outside the frame rare or thin. (5) 3 and 4: the same as 4. READ: the desktop shows although a backdrop larger than the window is in the same tree, so for a moment the whole tree is missing, not a layer of it; ending a step only when its frame is on the screen prevents it. (4) IS NOW THE FIX, shrink-gap 48d7467ba. COST: a step of a resize takes at least one refresh of the display, on the main thread; presenting already waited for about half of that. Late frames that are left are F204. Not yet seen by the owner in this exact build.",
+  "F191": "CONFIRMED on Windows: 10196 frames for 10189 resizes at 193bbcedb (2.00 frames per resize before), and the same in four more runs. So the second frame was the system's repaint, candidate (1), alone; (2) and (3) are out. Closes with shrink-gap's merge."
+ }
+}
