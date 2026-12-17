@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-17 (the integrator): ",
+ "stamps": {
+  "F203": "THE FIX ON shrink-gap DOES NOT WORK: the owner ran it on Windows, the report says DirectX 12 and `buffers while shrinking: held at the largest size`, and the black bar is still there. So the strip is not a frame that is too small. THE MAIN READING ABOVE IS WRONG; the other one named before the run holds: the system cuts the window's content to the new client size while the window's outline on screen is still the old one, and what shows between the two is whatever lies behind the content. Black is then the window's GDI bitmap, see-through is where there is none. Two levers are left: what lies behind (create the window without that bitmap, `WS_EX_NOREDIRECTIONBITMAP`, winit's `with_no_redirection_bitmap`, which wants DirectComposition; or paint it in the app's colour) and how long the two disagree (the resize handler now waits for the display twice per step, F191). Other projects report the bitmap as the source of the same black during live resize and remove it the same way (DarkPyonix/compose-rust issue 157; makepad pull request 1190). A test program with each candidate behind a switch, and the pairs, is with the owner; the branch is not to be merged as it stands."
+ }
+}
