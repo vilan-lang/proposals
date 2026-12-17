@@ -236,12 +236,20 @@ What the spike could not show, and what is expected instead:
   took 15 ms at 280 Hz (rule 1; at 60 Hz it would be several times that). The
   owner saw a square held at the right edge ghost while the window was dragged
   by its top left corner: a late frame, tracker F204, not the addon's.
+  `std::ui` THERE (S3, the same evening; a program built by vilan for node): with
+  an animation running, node's 10 ms timer is 1.5 ms late and a local socket
+  round trip takes 0.18 ms (medians; 15 ms before the pacing), at 260 frames a
+  second on a display the run before drew 280 on. Idle: 240 wakes a second,
+  half of before, and 0.8 % of a core (it was 0.5 % with a plainer window; the
+  clock counts in steps of 16 ms, so the two are not far apart). Its first run
+  hung at the close, which gave rule 6.
 - **macOS (source only, unverified).** The same timer as Windows. The library
   warns that drawing outside its handler during a live resize gives artifacts,
   so redraws must stay inside the handler, as B has them.
 
-Five rules for the real build that came out of it, the last two from the
-Windows run, where node ended with a crash's exit code in place of 1:
+Six rules for the real build that came out of it, 4 and 5 from the spike's
+Windows run, where node ended with a crash's exit code in place of 1, and 6
+from S3's:
 
 1. **The frame callback must not ask for the next frame itself** in a way that
    blocks node's loop on the display: each turn of node's loop then costs a
@@ -260,6 +268,12 @@ Windows run, where node ended with a crash's exit code in place of 1:
    spike reported it from inside one, so node ended the process in the middle
    of a window procedure (0xC000041D). Keep it, leave the handler, then report
    it. `process.exit()` called in a callback is the same case and gets a pin.
+6. **The last window's close is not the process's end.** Natively it is, so
+   whatever it leaves behind goes with the process. Here node may live on, so
+   the addon lets go of everything itself: element timers stop holding node's
+   loop (a text input's caret blinks on one, and kept node running for ever),
+   and the window system is pumped until the window is gone (on Windows a
+   dropped window is only asked to go).
 
 The stretch goal also ran: with one switch the spike draws through the real
 crate (its window renderer, scene, text, and an element tree with layout and
@@ -321,7 +335,9 @@ natively. Three things keep that true:
 
 What can still differ, and so gets a pin each: text offsets crossing the
 boundary (a JavaScript string is UTF-16 and the crate's text is UTF-8, so
-every caret and selection index is converted twice); the order of async work
+every caret and selection index was expected to be converted twice; S3 found
+that the tree counts UTF-16 units on both backends, so nothing is converted,
+and pinned it); the order of async work
 around a frame (the hosted executor's turn against node's microtasks, section
 3.5's requirement); bytes (a view over node's memory against the runtime's
 own); and time (frame timestamps).
@@ -371,7 +387,7 @@ shipped app and the docs should say so.
 | S0 | The spike (DONE: Linux, and Windows 2026-12-17) | Section 3.5 rewritten with numbers; Q1 answerable |
 | S1 | Split `src/host/`: the host proper behind the two-function interface | Native unchanged: goldens byte for byte, the GPU leg green, no new dependency |
 | S2 | The addon, `__gfx_*` first (BUILT 2026-12-17, run on Linux and Windows) | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
-| S3 | `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
+| S3 | (BUILT 2026-12-17, run on Linux and Windows) `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
 | S4 | The compiler and the CLI: emission, the refusals, which command picks the dev host (Q3), restart on save with the window's place kept, docs | `vilan run --watch` and `--inspect` on `examples/ui-counter`; a breakpoint in a `.vl` file is hit, by a pin |
 | S5 | CI and release: the parity leg required, the addon built and installed per platform, notices | A released toolchain runs a GPU app under `--watch` on Linux, Windows and macOS with no compiler installed |
 | S6 | The window survives a reload | The window's id and its native handle are the same before and after a save, by a pin |
