@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "id": "B791",
+   "section": "B",
+   "title": "A native program decodes some JPEG pixels one or two levels apart from a node program: `zune-jpeg` 0.5.17, taken by a fresh build, against 0.5.15 in the node side's blob",
+   "kind": "bug (std::image; native; a dependency's new version)",
+   "discussion": "found by the full suite on shrink-gap, 2026-12-17; red on next as well",
+   "status": "open",
+   "area": "crates/vilan-image/Cargo.toml, crates/vilan-image-wasm (the committed blob), crates/vilan-cli/tests/native_differential.rs (m185_image_is_identical_on_both_backends)",
+   "body": "SEEN: `m185_image_is_identical_on_both_backends` fails every time from 2026-12-17, on next @5bb26b006 too, where it passed two days before. Three of the 48 pixels of an 8 x 6 JPEG differ, by one or two levels in red or green.\n\nCAUSE, confirmed by the pin: a generated cargo project resolves `vilan-image`'s dependencies afresh. `zune-jpeg` 0.5.17 came into the cargo cache that day; the repository's lockfile and the wasm blob hold 0.5.15.\n\nFIX: `zune-jpeg = \"=0.5.15\"` named in vilan-image. The pin and the blob must move together. The general gap is N218."
+  },
+  {
+   "id": "N218",
+   "section": "N",
+   "title": "A native program is built with whatever versions of its libraries are newest that day: only the window stacks' projects start from a lockfile of ours",
+   "kind": "hygiene (native builds; supply chain; reproducibility)",
+   "discussion": "B791 is the first time it changed a program's output, 2026-12-17",
+   "status": "open",
+   "area": "crates/vilan-cli/src/native.rs (`seed_lock`, called for the webview and GPU stacks only), crates/vilan-embedded (carries those two lockfiles), the optional runtime crates with third-party dependencies (net, crypto, sqlite, image)",
+   "body": "TODAY. A program that opens a window starts from the lockfile its stack was audited and licence-checked at (`seed_lock`). Every other native program's cargo project has none, so cargo takes the newest versions the manifests allow, at the first build on each machine.\n\nWHAT THAT MEANS. Two machines build different programs from one source and one toolchain. A release's behaviour can change after it is published, as B791 did. What our audit and notices gates checked is not what a user links. A bad or hostile new version of any of them reaches every user's next first build.\n\nOPTIONS. (a) Seed every project from one lockfile that covers all optional runtime crates (the workspace's own already does; it is larger than any project needs, and cargo drops what is unused). (b) Exact versions in each runtime crate's manifest: covers direct dependencies only. Rec: (a), the mechanism exists and is tested.\n\nTO SETTLE: a project that already has a lockfile after a toolchain upgrade (keep, or seed again when ours is newer); the two window stacks' lockfiles against the general one; a size for the embedded file."
+  }
+ ]
+}
