@@ -225,6 +225,17 @@ What the spike could not show, and what is expected instead:
   of its own echo socket, whose reset Windows reports) ended both runs before
   they printed. The picture did not keep up with the size: that spike predates
   F203's fix and presents through Vulkan, so it says nothing about the addon.
+  THE ADDON'S OWN RUN there (S2, the same day, F203's fix included): the three
+  exits end with 0, 1 and 3, so rules 4 and 5 hold; 0 of 7052 frames at a stale
+  size; every promise continuation before its present; no flash of the desktop
+  and no black. Idle: 0.47 % of a core, from the timer (about 460 wakes a
+  second). In a drag, node's own timers and sockets stopped for as long as the
+  button was held, 7.3 s at the longest, as expected from the modal loop: the
+  window draws on, a program waiting for a timer or a reply does not. With an
+  animation that asks for each next frame at once, a local socket round trip
+  took 15 ms at 280 Hz (rule 1; at 60 Hz it would be several times that). The
+  owner saw a square held at the right edge ghost while the window was dragged
+  by its top left corner: a late frame, tracker F204, not the addon's.
 - **macOS (source only, unverified).** The same timer as Windows. The library
   warns that drawing outside its handler during a live resize gives artifacts,
   so redraws must stay inside the handler, as B has them.
@@ -359,7 +370,7 @@ shipped app and the docs should say so.
 |---|---|---|
 | S0 | The spike (DONE: Linux, and Windows 2026-12-17) | Section 3.5 rewritten with numbers; Q1 answerable |
 | S1 | Split `src/host/`: the host proper behind the two-function interface | Native unchanged: goldens byte for byte, the GPU leg green, no new dependency |
-| S2 | The addon, `__gfx_*` first | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
+| S2 | The addon, `__gfx_*` first (BUILT 2026-12-17, run on Linux and Windows) | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
 | S3 | `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
 | S4 | The compiler and the CLI: emission, the refusals, which command picks the dev host (Q3), restart on save with the window's place kept, docs | `vilan run --watch` and `--inspect` on `examples/ui-counter`; a breakpoint in a `.vl` file is hit, by a pin |
 | S5 | CI and release: the parity leg required, the addon built and installed per platform, notices | A released toolchain runs a GPU app under `--watch` on Linux, Windows and macOS with no compiler installed |
@@ -371,9 +382,7 @@ one lane after it. S6 and S7 are independent of S5.
 
 ## 9. What I am least sure of
 
-- **The loop on macOS, and two numbers on Windows.** Linux is measured and
-  Windows was run (section 3.5), but for idle CPU and the stall of node's
-  timers in a drag, which the addon's first Windows run brings; macOS is
+- **The loop on macOS.** Linux and Windows are measured (section 3.5); macOS is
   unverified and has no machine to run on here.
 - **node frozen during a resize drag on Windows.** Frames keep coming, but a
   program awaiting a timer or a socket stalls until the drag ends. Probably
