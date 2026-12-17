@@ -2,18 +2,16 @@
 
 Status: RULED 2026-12-14. The owner accepted all twelve recommendations of
 section 10 ("Recs accepted"); they are rulings R1 to R12 by question number.
-R1 is conditional as written: the addon if the spike holds, the separate
-process otherwise. Tracker F197. Written at the owner's word ("Spike and
+R1 was conditional and is FINAL since 2026-12-17: the addon. Tracker F197. Written at the owner's word ("Spike and
 paper") after his question of the same day: how far are we from JavaScript
 support for desktop rendering, so that hot swap, a debugger and the other
 tools of the dev loop exist for a GPU app. Section 3.5 (the loop) is written from a spike, branch `gfx-node-spike`
 @75172990 (`spike/gfx-node/`, not for merge), run on Linux under a virtual
-display; its Windows run on real hardware is still owed (a kit is in the
-spike, `windows-kit/`) and R1 is not final until it is in. Everything else is
+display and on the owner's Windows machine. Everything else is
 written from the source as of next @dafe8f7b. Section 10 lists the decisions in
 the order they were asked, each with the answer that was accepted. S1 (the
 host split) is needed by either design and starts once the window options
-(tracker F198) have landed in the same files; S2 waits for the Windows run.
+(tracker F198) have landed in the same files; it is done, and S2 has started.
 
 ## 0. The answer up front
 
@@ -162,7 +160,7 @@ native one does: install the host before anything opens a window, run the
 program inside the host's loop, and end when the last window closes. How that
 is spelled depends on section 3.5.
 
-### 3.5 The loop (from the spike; Windows and macOS not yet run)
+### 3.5 The loop (from the spike; run on Linux and Windows, not on macOS)
 
 Today the window system's loop owns the main thread for good and runs the
 program in turns inside it. That gives the three properties native-ui.md R8
@@ -218,11 +216,21 @@ What the spike could not show, and what is expected instead:
   sockets do not run until the drag ends. The native host freezes the same way
   during a drag today; it matters more here because the program's `await`s are
   node's.
+  RUN 2026-12-17 on the owner's machine (Windows 11, a discrete GPU, node
+  22.13): the window KEPT DRAWING while its corner was dragged, while the
+  button was held still, and while it was moved by its title bar; text drawn by
+  the real crate was readable; the breakpoint run passed (held 1.5 s, 61 frames
+  in the second after). NOT MEASURED: idle CPU and how long node's timers stall
+  in a drag. A fault in the test driver (no error handler on the server's side
+  of its own echo socket, whose reset Windows reports) ended both runs before
+  they printed. The picture did not keep up with the size: that spike predates
+  F203's fix and presents through Vulkan, so it says nothing about the addon.
 - **macOS (source only, unverified).** The same timer as Windows. The library
   warns that drawing outside its handler during a live resize gives artifacts,
   so redraws must stay inside the handler, as B has them.
 
-Three rules for the real build that came out of it:
+Five rules for the real build that came out of it, the last two from the
+Windows run, where node ended with a crash's exit code in place of 1:
 
 1. **The frame callback must not ask for the next frame itself** in a way that
    blocks node's loop on the display: each turn of node's loop then costs a
@@ -231,6 +239,16 @@ Three rules for the real build that came out of it:
 2. **Never run node's loop from inside an addon call** (that is C), and never
    drop the window system's loop (the library allows one per process).
 3. **Redraws stay inside the window library's handler.**
+4. **Nothing of the window or the GPU is dropped by the process's exit.** With a
+   window still open, the spike's thread-local values were dropped while the
+   process was unloading its libraries, the graphics driver's among them
+   (access violation, 0xC0000005; the order is read from the code, not traced).
+   A window closed first ended cleanly. The addon's state is torn down by a
+   close, or deliberately leaked.
+5. **A program's error reaches node outside the window system's callback.** The
+   spike reported it from inside one, so node ended the process in the middle
+   of a window procedure (0xC000041D). Keep it, leave the handler, then report
+   it. `process.exit()` called in a callback is the same case and gets a pin.
 
 The stretch goal also ran: with one switch the spike draws through the real
 crate (its window renderer, scene, text, and an element tree with layout and
@@ -339,7 +357,7 @@ shipped app and the docs should say so.
 
 | Slice | What | Exit test |
 |---|---|---|
-| S0 | The spike (done on Linux; the Windows run owed) | Section 3.5 rewritten with numbers; Q1 answerable |
+| S0 | The spike (DONE: Linux, and Windows 2026-12-17) | Section 3.5 rewritten with numbers; Q1 answerable |
 | S1 | Split `src/host/`: the host proper behind the two-function interface | Native unchanged: goldens byte for byte, the GPU leg green, no new dependency |
 | S2 | The addon, `__gfx_*` first | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
 | S3 | `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
@@ -353,9 +371,10 @@ one lane after it. S6 and S7 are independent of S5.
 
 ## 9. What I am least sure of
 
-- **The loop on Windows and macOS.** Linux is measured (section 3.5). Windows
-  is expected to work from the library's source and waits for the owner's run
-  of the kit; macOS is unverified and has no machine to run on here.
+- **The loop on macOS, and two numbers on Windows.** Linux is measured and
+  Windows was run (section 3.5), but for idle CPU and the stall of node's
+  timers in a drag, which the addon's first Windows run brings; macOS is
+  unverified and has no machine to run on here.
 - **node frozen during a resize drag on Windows.** Frames keep coming, but a
   program awaiting a timer or a socket stalls until the drag ends. Probably
   acceptable for a dev host; to be seen in the Windows run.
@@ -381,7 +400,9 @@ Each question with the recommendation the owner accepted; Qn is ruling Rn.
   addon, if the spike shows a shared thread that holds the requirements of
   section 3.5 on Linux and gives no reason to doubt Windows; otherwise the
   separate process on every platform. AFTER THE SPIKE: the addon, design B.
-  Linux holds all eight requirements; Windows is the one open check.
+  Linux holds all eight requirements. FINAL 2026-12-17: the Windows run kept
+  drawing through every kind of drag, so the addon, design B, on every
+  platform.
 - **Q2. How the addon is built.** Rec: from Rust against N-API, prebuilt by
   the release workflow, one per platform. Not `node-gyp`.
 - **Q3. Which commands use the dev host for a package that declares
