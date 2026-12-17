@@ -310,6 +310,13 @@ list for S1:
    page today. `std::ui` needs its own teardown and remount for this; the
    stash can be shared.
 
+STAGE 1 MEASURED (S4, 2026-12-17). On Linux, save to the new window's first
+frame is about 1.0 s against 4.0 s for the same edit natively (debug build of
+the CLI, warm caches). On the owner's Windows machine, with a release build:
+806 and 934 ms, the window back at the place and size he had dragged it to,
+both times; a syntax error reported in 150 ms with the app left running; the
+watcher's Ctrl+C closed the app and left no process.
+
 Stage 1 comes with the first build. Stages 2 and 3 are their own slices with
 their own exit tests, and 3 wants a short paper of its own once 2 has taught
 us what a module reload does to live closures the host still holds.
@@ -388,7 +395,7 @@ shipped app and the docs should say so.
 | S1 | Split `src/host/`: the host proper behind the two-function interface | Native unchanged: goldens byte for byte, the GPU leg green, no new dependency |
 | S2 | The addon, `__gfx_*` first (BUILT 2026-12-17, run on Linux and Windows) | `examples/gfx` runs under node in a window on the virtual display; offscreen goldens equal the native bytes |
 | S3 | (BUILT 2026-12-17, run on Linux and Windows) `__ui_*` through the addon; a windowless mode for the two `std::ui` examples without one | Every `std::ui` example's windowless mode prints the same on both hosts |
-| S4 | The compiler and the CLI: emission, the refusals, which command picks the dev host (Q3), restart on save with the window's place kept, docs | `vilan run --watch` and `--inspect` on `examples/ui-counter`; a breakpoint in a `.vl` file is hit, by a pin |
+| S4 | (BUILT 2026-12-17, run on Linux and Windows) The compiler and the CLI: emission, the refusals, which command picks the dev host (Q3), restart on save with the window's place kept, docs | `vilan run --watch` and `--inspect` on `examples/ui-counter`; a breakpoint in a `.vl` file is hit, by a pin |
 | S5 | CI and release: the parity leg required, the addon built and installed per platform, notices | A released toolchain runs a GPU app under `--watch` on Linux, Windows and macOS with no compiler installed |
 | S6 | The window survives a reload | The window's id and its native handle are the same before and after a save, by a pin |
 | S7 | State survives (its own short paper first) | A counter keeps its count across an edit to its label |
