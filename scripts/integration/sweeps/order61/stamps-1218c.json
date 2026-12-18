@@ -1,0 +1,4 @@
+{"prefix": "- 2026-12-18 (the integrator): ", "stamps": {
+"F197": "RELEASED in v0.59.0 (tag bafb136a3; release run 50360597250 green 21 of 21, ten assets). The published Linux x86_64 archive carries `libvilan_rt_gfx_node-0.59.0.so` and the Windows archive `vilan_rt_gfx_node-0.59.0.dll`, each with its notices file (downloaded and listed, checksums verified). The fold to `main` goes through pull request 21 this time and waits for the owner's merge. Code scanning flagged two pointer reads in the addon's `napi.rs` on that pull request (`rust/access-invalid-pointer`, lines 536 and 773); both were guarded (a null test on the line before; the type tag), and both now read through `as_ref` on the local landing branch (89e281977), which lands after the fold.",
+"B793": "RELEASED in v0.59.0 (tag bafb136a3). Unchanged: the three uncovered test files and the unknown cause."
+}}
