@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-18 (the integrator): ",
+ "stamps": {
+  "F197": "S5 STARTED on the owner's word (\"Ship the addon\"): lane `addon-ship` off next e47f834fe. Decided before the lane: the addon rides in the existing per-target archive under its versioned name, with its own notices beside it, so the asset list does not change and nothing is downloaded at run time; the Linux addon is a glibc build inside the musl archives, floor 2.28 (node's), built in a manylinux_2_28 container pinned by digest with a check of the highest glibc symbol it references. PROBE: a release build of the addon here links only libc, libm and libgcc_s, is 23 MB (17 MB stripped; the Windows dll was 12 MB), and built on a current distro references GLIBC_2.39, so a plain build on the runner would not load on Ubuntu 22.04. Also in the slice: installer, install.ps1, `vilan upgrade`, npm, the brew formula, install-dev.sh, a musl-node refusal, a release-time smoke of the packaged pair. NOT in it: a per-push Windows/macOS parity leg. Also: the B793 stress ended 5 rounds of 5 green, no cleanup error."
+ }
+}
