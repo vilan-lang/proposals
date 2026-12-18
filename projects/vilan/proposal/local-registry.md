@@ -171,6 +171,11 @@ vilan registry add --git <url> [--tag T | --rev R | --branch B] [--dir D]
   rewrites apply; `GIT_TERMINAL_PROMPT=0`; the same guards against a URL or a
   ref that would read as an option). A shallow fetch of the one commit into a
   staging directory, then section 5.1's checks and copy.
+- The `.git` suffix is optional in both spellings. A git dependency already
+  reads `.../vilan`, `.../vilan/`, `.../vilan.git` and `.../vilan.git/` as one
+  repository (`git_dep::normalize_url`), and the recorded source uses that one
+  normalized spelling, so the same repository added with and without the
+  suffix is the same source.
 - Only `add` reaches the network. Resolution never does.
 
 ### 5.3 `link`, `list`, `remove`
@@ -252,3 +257,5 @@ recorded and printed at the add.
 - An entry's source is recorded beside it, and an `add` replaces only its own
   entry (section 5.4).
 - lucide's first version is `0.1.0`.
+- The `.git` suffix on a repository URL is accepted and not required
+  (section 5.2), as for git dependencies today.
