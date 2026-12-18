@@ -123,6 +123,7 @@
 | [B792](items/B792.md) | Closing one of several windows while a text input in it has the keyboard leaves that input's caret timer running for as long as the program does | bug (std::ui; a wasted wake, twice a second) | read from the code while fixing the node dev host's freeze, 2026-12-17; not measured |
 | [B793](items/B793.md) | A GPU window test can see xvfb-run's own exit code 5 in place of the program's: the wrapper's cleanup failed once on CI, with no message from rm | bug (test harness; a flake, seen once) | CI run 50201313162 on next e47f834fe, 2026-12-18: the gfx job red on its first attempt, green on the re-run of the same commit |
 | [B794](items/B794.md) | The node addon's pacing test saw 41 pumps in two idle seconds where it allows 3, once on CI | bug (a test flake or an idle wake nobody has explained; seen once) | CI run 50311171247 on next 5ca424484, 2026-12-18: the gfx job's second attempt (its first was B793) |
+| [B795](items/B795.md) | `vilan check .` on a project with several entries prints nothing and exits 0, where checking an entry file prints `no errors` | bug (CLI feedback; a success that says nothing) | seen by the integrator on 2026-12-18 while checking the large app against E380's fix; the owner asked earlier in this order for CLI feedback to be improved all around. |
 
 ## C. Memory model
 
