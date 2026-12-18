@@ -1,0 +1,1965 @@
+{
+ "header": "vilan-lsp latency \u2014 vilan-lsp 0.57.0 (a6a0df79c) on kolt @cd119996, flat layout (the server's embedded std); 5 run(s) per edit; loadavg 1.25 2.41 3.30 before, 0.89 1.57 2.76 after; 16 cores",
+ "source": {
+  "kind": "commit",
+  "sha": "cd11999692bf52ddd784fb204972cd0a5cfdb1ce"
+ },
+ "layout": "flat",
+ "open": {
+  "open src/views.vl": {
+   "diagnostics_ms": 4576.441535000413,
+   "diagnostics_cpu_ms": 4570.0,
+   "cpu_ms": 4580.0,
+   "memory": {
+    "VmHWM": 1208308,
+    "VmRSS": 1109032
+   }
+  },
+  "open src/shared.vl": {
+   "diagnostics_ms": 636.6141580001567,
+   "diagnostics_cpu_ms": 640.0,
+   "cpu_ms": 650.0,
+   "memory": {
+    "VmHWM": 2063852,
+    "VmRSS": 1179892
+   }
+  },
+  "open src/model.vl": {
+   "diagnostics_ms": 1034.0015399997355,
+   "diagnostics_cpu_ms": 1030.0,
+   "cpu_ms": 1050.0,
+   "memory": {
+    "VmHWM": 2063852,
+    "VmRSS": 1213936
+   },
+   "references": [
+    {
+     "cpu_ms": 1420.0,
+     "wall_ms": 1427.971578999859,
+     "instructions": 8428519039,
+     "locations": 5,
+     "files": 5
+    },
+    {
+     "cpu_ms": 10.0,
+     "wall_ms": 2.3640250001335517,
+     "instructions": 2165844,
+     "locations": 5,
+     "files": 5
+    }
+   ]
+  },
+  "open src/model.vl (beside 3 open importers)": {
+   "diagnostics_ms": 90.06001200032188,
+   "diagnostics_cpu_ms": 90.0,
+   "cpu_ms": 100.0,
+   "memory": {
+    "VmHWM": 2063852,
+    "VmRSS": 1246468
+   }
+  },
+  "open src/styles.vl": {
+   "diagnostics_ms": 2067.454310999892,
+   "diagnostics_cpu_ms": 2080.0,
+   "cpu_ms": 2090.0,
+   "memory": {
+    "VmHWM": 2063852,
+    "VmRSS": 1354672
+   }
+  },
+  "open src/channel.vl": {
+   "diagnostics_ms": 3019.7505849992012,
+   "diagnostics_cpu_ms": 3020.0,
+   "cpu_ms": 3040.0,
+   "memory": {
+    "VmHWM": 2063852,
+    "VmRSS": 1362728
+   }
+  }
+ },
+ "edits": {
+  "leaf keystroke": [
+   {
+    "diagnostics_ms": 1340.0647499984188,
+    "diagnostics_cpu_ms": 1190.0,
+    "first_publish_ms": 1340.0647499984188,
+    "instructions": 6804689501,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.3ms/7.3cpu lsp-analyze 940.0ms/939.5cpu lsp-index 114.4ms/114.4cpu lsp-landed 40.6ms/40.6cpu lsp-legs 0.7ms/0.6cpu legs 0"
+    ],
+    "all_published_ms": 1340.0647499984188,
+    "all_published_cpu_ms": 1190.0,
+    "files_republished": 1,
+    "cpu_ms": 1190.0,
+    "settle_ms": 1741.2589059986203,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.7660930011043092,
+     "completion": 2.410342000075616,
+     "inlay": 0.7362619999184972,
+     "tokens": 0.6781730007787701
+    },
+    "settled": {
+     "hover": [
+      3.069953,
+      3.1788710002729204
+     ],
+     "completion": [
+      2.325488,
+      2.3418649998347973
+     ],
+     "inlay": [
+      0.52298,
+      0.6104499989305623
+     ],
+     "tokens": [
+      0.519189,
+      0.628968000455643
+     ]
+    },
+    "memory": {
+     "VmHWM": 901532,
+     "VmRSS": 809508
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1171.1802179997903,
+    "diagnostics_cpu_ms": 1030.0,
+    "first_publish_ms": 1171.1802179997903,
+    "instructions": 6755873378,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.9ms/7.9cpu lsp-analyze 809.7ms/809.3cpu lsp-index 90.0ms/90.0cpu lsp-landed 35.7ms/35.7cpu lsp-legs 0.6ms/0.6cpu legs 0"
+    ],
+    "all_published_ms": 1171.1802179997903,
+    "all_published_cpu_ms": 1030.0,
+    "files_republished": 1,
+    "cpu_ms": 1030.0,
+    "settle_ms": 1572.4155309999333,
+    "errors": 0,
+    "keystroke": {
+     "hover": 4.659068999899318,
+     "completion": 2.1417879997898126,
+     "inlay": 0.5950650011072867,
+     "tokens": 1.1096240014012437
+    },
+    "settled": {
+     "hover": [
+      2.894434,
+      2.9447189990605693
+     ],
+     "completion": [
+      1.645859,
+      1.6473319992655888
+     ],
+     "inlay": [
+      0.510947,
+      0.6062569991627242
+     ],
+     "tokens": [
+      0.51948,
+      0.5939200000284472
+     ]
+    },
+    "memory": {
+     "VmHWM": 925236,
+     "VmRSS": 833880
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1111.135387000104,
+    "diagnostics_cpu_ms": 960.0,
+    "first_publish_ms": 1111.135387000104,
+    "instructions": 6757903199,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 9.8ms/9.8cpu lsp-analyze 754.5ms/754.4cpu lsp-index 85.9ms/85.9cpu lsp-landed 37.1ms/37.1cpu lsp-legs 0.6ms/0.6cpu legs 0"
+    ],
+    "all_published_ms": 1111.135387000104,
+    "all_published_cpu_ms": 960.0,
+    "files_republished": 1,
+    "cpu_ms": 960.0,
+    "settle_ms": 1512.3497669992503,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.282027999375714,
+     "completion": 2.159311001378228,
+     "inlay": 0.5686589993274538,
+     "tokens": 0.6923469991306774
+    },
+    "settled": {
+     "hover": [
+      4.987255,
+      5.199248000280932
+     ],
+     "completion": [
+      1.637398,
+      1.6496830012329156
+     ],
+     "inlay": [
+      0.508788,
+      0.5645439996442292
+     ],
+     "tokens": [
+      0.514257,
+      0.6087309993745293
+     ]
+    },
+    "memory": {
+     "VmHWM": 929152,
+     "VmRSS": 837688
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1210.8515090003493,
+    "diagnostics_cpu_ms": 1060.0,
+    "first_publish_ms": 1210.8515090003493,
+    "instructions": 6758316606,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.4ms/7.4cpu lsp-analyze 841.3ms/840.8cpu lsp-index 96.6ms/96.6cpu lsp-landed 40.3ms/40.3cpu lsp-legs 0.6ms/0.6cpu legs 0"
+    ],
+    "all_published_ms": 1210.8515090003493,
+    "all_published_cpu_ms": 1060.0,
+    "files_republished": 1,
+    "cpu_ms": 1070.0,
+    "settle_ms": 1712.2662370002217,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.43563800015545,
+     "completion": 1.902814999994007,
+     "inlay": 0.6286710013228003,
+     "tokens": 0.6549509998876601
+    },
+    "settled": {
+     "hover": [
+      2.88563,
+      2.926338000179385
+     ],
+     "completion": [
+      1.590817,
+      1.5969670002959901
+     ],
+     "inlay": [
+      0.518078,
+      0.5900750002183486
+     ],
+     "tokens": [
+      0.555691,
+      0.6808519992773654
+     ]
+    },
+    "memory": {
+     "VmHWM": 929196,
+     "VmRSS": 837692
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1230.7382519993553,
+    "diagnostics_cpu_ms": 1080.0,
+    "first_publish_ms": 1230.7382519993553,
+    "instructions": 6756983531,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 9.4ms/9.4cpu lsp-analyze 860.2ms/859.7cpu lsp-index 90.1ms/90.1cpu lsp-landed 35.5ms/35.5cpu lsp-legs 0.6ms/0.6cpu legs 0"
+    ],
+    "all_published_ms": 1230.7382519993553,
+    "all_published_cpu_ms": 1080.0,
+    "files_republished": 1,
+    "cpu_ms": 1090.0,
+    "settle_ms": 1732.3295999995025,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.219222999177873,
+     "completion": 1.7470239999965997,
+     "inlay": 0.5780999999842606,
+     "tokens": 0.6903909998072777
+    },
+    "settled": {
+     "hover": [
+      2.808088,
+      2.8588719997060252
+     ],
+     "completion": [
+      1.866431,
+      1.8693160000111675
+     ],
+     "inlay": [
+      0.522257,
+      0.5902499997318955
+     ],
+     "tokens": [
+      0.506281,
+      0.579498999286443
+     ]
+    },
+    "memory": {
+     "VmHWM": 929296,
+     "VmRSS": 837708
+    },
+    "companions": 0
+   }
+  ],
+  "leaf keystroke + pause": [
+   {
+    "diagnostics_ms": 9977.108358998521,
+    "diagnostics_cpu_ms": 11510.0,
+    "first_publish_ms": 2803.2841509993887,
+    "instructions": 36192342585,
+    "analyses": 3,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.2ms/8.2cpu lsp-analyze 2217.7ms/2217.0cpu lsp-index 294.9ms/294.9cpu lsp-landed 38.3ms/38.3cpu lsp-legs 0.6ms/0.6cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 1 prefix-refusal -",
+     "[vilan phase] lsp-context 6.9ms/6.9cpu lsp-analyze 2063.5ms/2031.2cpu lsp-index 237.9ms/237.9cpu lsp-landed 14.4ms/14.4cpu lsp-legs 0.4ms/0.4cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 1 prefix-refusal -",
+     "[vilan phase] lsp-context 13.6ms/9.5cpu lsp-analyze 5923.5ms/5870.0cpu lsp-index 216.1ms/216.1cpu lsp-landed 28.2ms/28.2cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 9977.108358998521,
+    "all_published_cpu_ms": 11510.0,
+    "files_republished": 1,
+    "cpu_ms": 11510.0,
+    "settle_ms": 13028.847592999227,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.0020650010555983,
+     "completion": 1.6996829999698093,
+     "inlay": 0.6238860005396418,
+     "tokens": 0.9818319995247293
+    },
+    "settled": {
+     "hover": [
+      2.757737,
+      2.8079809999326244
+     ],
+     "completion": [
+      1.565106,
+      1.55745099982596
+     ],
+     "inlay": [
+      0.53222,
+      0.6449560005421517
+     ],
+     "tokens": [
+      0.502549,
+      0.586000000112108
+     ]
+    },
+    "memory": {
+     "VmHWM": 1686496,
+     "VmRSS": 1578632
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 4269.159456000125,
+    "diagnostics_cpu_ms": 3990.0,
+    "first_publish_ms": 1536.2255420004658,
+    "instructions": 19758286344,
+    "analyses": 3,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 9.1ms/9.1cpu lsp-analyze 1069.5ms/1066.8cpu lsp-index 188.7ms/188.5cpu lsp-landed 38.9ms/38.9cpu lsp-legs 0.6ms/0.6cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.0ms/8.0cpu lsp-analyze 409.9ms/409.2cpu lsp-index 37.3ms/37.3cpu lsp-landed 14.8ms/14.8cpu lsp-legs 0.4ms/0.4cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 15.1ms/8.0cpu lsp-analyze 1684.0ms/1655.8cpu lsp-index 216.5ms/216.5cpu lsp-landed 29.5ms/29.5cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 4269.159456000125,
+    "all_published_cpu_ms": 3990.0,
+    "files_republished": 1,
+    "cpu_ms": 3990.0,
+    "settle_ms": 7351.275810999141,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.234214000258362,
+     "completion": 1.6595929992035963,
+     "inlay": 0.5925500008743256,
+     "tokens": 0.6654610006080475
+    },
+    "settled": {
+     "hover": [
+      3.239111,
+      3.292090001195902
+     ],
+     "completion": [
+      1.693426,
+      1.711671999146347
+     ],
+     "inlay": [
+      0.65549,
+      0.7456330004060874
+     ],
+     "tokens": [
+      0.54406,
+      0.6256840006244602
+     ]
+    },
+    "memory": {
+     "VmHWM": 1815716,
+     "VmRSS": 1695040
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 4569.055993999427,
+    "diagnostics_cpu_ms": 4290.0,
+    "first_publish_ms": 2232.499536999967,
+    "instructions": 19771274379,
+    "analyses": 3,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.1ms/8.1cpu lsp-analyze 1611.2ms/1610.4cpu lsp-index 351.4ms/351.4cpu lsp-landed 36.7ms/36.7cpu lsp-legs 0.8ms/0.8cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.4ms/7.4cpu lsp-analyze 391.7ms/390.4cpu lsp-index 41.1ms/41.1cpu lsp-landed 15.1ms/15.1cpu lsp-legs 0.4ms/0.4cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 14.4ms/8.3cpu lsp-analyze 1371.1ms/1355.6cpu lsp-index 104.9ms/104.8cpu lsp-landed 33.0ms/33.0cpu lsp-legs 0.4ms/0.4cpu legs 0"
+    ],
+    "all_published_ms": 4569.055993999427,
+    "all_published_cpu_ms": 4290.0,
+    "files_republished": 1,
+    "cpu_ms": 4290.0,
+    "settle_ms": 7647.004393000316,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.1244789988704724,
+     "completion": 1.6191319991776254,
+     "inlay": 0.6054109999240609,
+     "tokens": 0.7012509995547589
+    },
+    "settled": {
+     "hover": [
+      3.004786,
+      3.0652959994768025
+     ],
+     "completion": [
+      1.613387,
+      1.6352130005543586
+     ],
+     "inlay": [
+      0.52462,
+      0.6828810001024976
+     ],
+     "tokens": [
+      0.60806,
+      0.7122169990907423
+     ]
+    },
+    "memory": {
+     "VmHWM": 2016736,
+     "VmRSS": 1900796
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 3398.933163000038,
+    "diagnostics_cpu_ms": 3240.0,
+    "first_publish_ms": 1235.284225000214,
+    "instructions": 19760723823,
+    "analyses": 3,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 18.2ms/18.2cpu lsp-analyze 858.7ms/858.2cpu lsp-index 94.8ms/94.8cpu lsp-landed 37.8ms/37.8cpu lsp-legs 0.6ms/0.6cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.4ms/7.4cpu lsp-analyze 487.2ms/486.0cpu lsp-index 54.6ms/54.6cpu lsp-landed 18.1ms/18.1cpu lsp-legs 0.4ms/0.4cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 16.3ms/9.0cpu lsp-analyze 1220.6ms/1207.8cpu lsp-index 112.7ms/112.7cpu lsp-landed 33.2ms/33.2cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 3398.933163000038,
+    "all_published_cpu_ms": 3240.0,
+    "files_republished": 1,
+    "cpu_ms": 3240.0,
+    "settle_ms": 6449.453937000726,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.6294550009188242,
+     "completion": 2.241246000266983,
+     "inlay": 0.7199769988801563,
+     "tokens": 0.7307309988391353
+    },
+    "settled": {
+     "hover": [
+      2.926119,
+      2.977005000502686
+     ],
+     "completion": [
+      1.66661,
+      1.6646710009808885
+     ],
+     "inlay": [
+      0.543198,
+      0.6130599995231023
+     ],
+     "tokens": [
+      0.486499,
+      0.572078000914189
+     ]
+    },
+    "memory": {
+     "VmHWM": 2062780,
+     "VmRSS": 1926112
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 3229.4870450004964,
+    "diagnostics_cpu_ms": 3040.0,
+    "first_publish_ms": 1169.5908830006374,
+    "instructions": 19755825548,
+    "analyses": 3,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.6ms/8.6cpu lsp-analyze 822.4ms/821.8cpu lsp-index 86.4ms/86.4cpu lsp-landed 35.4ms/35.4cpu lsp-legs 0.8ms/0.8cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.1ms/7.1cpu lsp-analyze 467.2ms/466.4cpu lsp-index 41.2ms/41.2cpu lsp-landed 14.4ms/14.4cpu lsp-legs 0.4ms/0.4cpu legs 0",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 15.4ms/9.7cpu lsp-analyze 1164.2ms/1154.1cpu lsp-index 92.6ms/92.6cpu lsp-landed 27.5ms/27.5cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 3229.4870450004964,
+    "all_published_cpu_ms": 3040.0,
+    "files_republished": 1,
+    "cpu_ms": 3040.0,
+    "settle_ms": 6283.335800999339,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.5461740008031484,
+     "completion": 1.8879550007113721,
+     "inlay": 0.6846319993201178,
+     "tokens": 0.6664349984930595
+    },
+    "settled": {
+     "hover": [
+      4.072148,
+      4.086712000571424
+     ],
+     "completion": [
+      2.077615,
+      2.1077540004625916
+     ],
+     "inlay": [
+      0.640431,
+      0.7647180009371368
+     ],
+     "tokens": [
+      0.61699,
+      0.6444659993576352
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1934620
+    },
+    "companions": 0
+   }
+  ],
+  "shared.vl keystroke": [
+   {
+    "diagnostics_ms": 324.9303630000213,
+    "diagnostics_cpu_ms": 170.0,
+    "first_publish_ms": 324.9303630000213,
+    "instructions": 1211593014,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.9ms/6.9cpu lsp-analyze 63.1ms/62.7cpu lsp-index 9.3ms/9.3cpu lsp-landed 7.9ms/7.9cpu lsp-legs 63.1ms/63.1cpu legs 1"
+    ],
+    "all_published_ms": 324.9303630000213,
+    "all_published_cpu_ms": 170.0,
+    "files_republished": 1,
+    "cpu_ms": 190.0,
+    "settle_ms": 826.4623820014094,
+    "errors": 0,
+    "keystroke": {
+     "hover": 1.756200001182151,
+     "completion": 0.7580710007459857,
+     "inlay": 0.43856699994648807,
+     "tokens": 0.5545690000872128
+    },
+    "settled": {
+     "hover": [
+      2.153008,
+      2.209516998846084
+     ],
+     "completion": [
+      0.770302,
+      0.7236769997689407
+     ],
+     "inlay": [
+      0.418826,
+      0.4448119998414768
+     ],
+     "tokens": [
+      0.452236,
+      0.46935800128267147
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1183388
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 352.3630449999473,
+    "diagnostics_cpu_ms": 210.0,
+    "first_publish_ms": 352.3630449999473,
+    "instructions": 1209384733,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.3ms/8.3cpu lsp-analyze 74.5ms/74.2cpu lsp-index 12.0ms/12.0cpu lsp-landed 8.6ms/8.6cpu lsp-legs 76.8ms/76.8cpu legs 1"
+    ],
+    "all_published_ms": 352.3630449999473,
+    "all_published_cpu_ms": 210.0,
+    "files_republished": 1,
+    "cpu_ms": 220.0,
+    "settle_ms": 853.9251489983144,
+    "errors": 0,
+    "keystroke": {
+     "hover": 1.494345000537578,
+     "completion": 0.6829920002928702,
+     "inlay": 0.38252600097621325,
+     "tokens": 0.602759999310365
+    },
+    "settled": {
+     "hover": [
+      2.733766,
+      2.7774159989348846
+     ],
+     "completion": [
+      0.752344,
+      0.6943520002096193
+     ],
+     "inlay": [
+      0.394477,
+      0.3786209999816492
+     ],
+     "tokens": [
+      0.430817,
+      0.45907300045655575
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1184032
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 314.371686999948,
+    "diagnostics_cpu_ms": 170.0,
+    "first_publish_ms": 314.371686999948,
+    "instructions": 1209723028,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.0ms/7.0cpu lsp-analyze 59.8ms/59.5cpu lsp-index 10.9ms/10.9cpu lsp-landed 7.6ms/7.6cpu lsp-legs 61.3ms/61.3cpu legs 1"
+    ],
+    "all_published_ms": 314.371686999948,
+    "all_published_cpu_ms": 170.0,
+    "files_republished": 1,
+    "cpu_ms": 180.0,
+    "settle_ms": 816.0030620001635,
+    "errors": 0,
+    "keystroke": {
+     "hover": 1.5153809999901569,
+     "completion": 0.7343729994317982,
+     "inlay": 0.3975370000262046,
+     "tokens": 0.5497790007211734
+    },
+    "settled": {
+     "hover": [
+      2.748168,
+      2.7924719997827196
+     ],
+     "completion": [
+      0.74519,
+      0.6910619995323941
+     ],
+     "inlay": [
+      0.408837,
+      0.3836070009128889
+     ],
+     "tokens": [
+      0.433048,
+      0.5430179990071338
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1184532
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 336.9975709993014,
+    "diagnostics_cpu_ms": 180.0,
+    "first_publish_ms": 336.9975709993014,
+    "instructions": 1209548422,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.9ms/6.9cpu lsp-analyze 82.7ms/72.5cpu lsp-index 11.1ms/8.4cpu lsp-landed 8.3ms/8.3cpu lsp-legs 59.8ms/56.8cpu legs 1"
+    ],
+    "all_published_ms": 336.9975709993014,
+    "all_published_cpu_ms": 180.0,
+    "files_republished": 1,
+    "cpu_ms": 190.0,
+    "settle_ms": 838.4922449986334,
+    "errors": 0,
+    "keystroke": {
+     "hover": 1.7116939998231828,
+     "completion": 0.726546999430866,
+     "inlay": 0.4019999996671686,
+     "tokens": 0.547334000657429
+    },
+    "settled": {
+     "hover": [
+      2.294779,
+      2.434633999655489
+     ],
+     "completion": [
+      0.732592,
+      0.6843959999969229
+     ],
+     "inlay": [
+      0.409426,
+      0.3894810015481198
+     ],
+     "tokens": [
+      0.435497,
+      0.459197999589378
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1186464
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 317.4458710000181,
+    "diagnostics_cpu_ms": 170.0,
+    "first_publish_ms": 317.4458710000181,
+    "instructions": 1209447207,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.9ms/6.9cpu lsp-analyze 65.8ms/65.5cpu lsp-index 8.8ms/8.8cpu lsp-landed 8.0ms/8.0cpu lsp-legs 59.6ms/59.6cpu legs 1"
+    ],
+    "all_published_ms": 317.4458710000181,
+    "all_published_cpu_ms": 170.0,
+    "files_republished": 1,
+    "cpu_ms": 180.0,
+    "settle_ms": 818.963938001616,
+    "errors": 0,
+    "keystroke": {
+     "hover": 1.477109999541426,
+     "completion": 0.761207998948521,
+     "inlay": 0.3898369996022666,
+     "tokens": 0.6234110005607363
+    },
+    "settled": {
+     "hover": [
+      1.445863,
+      1.4910899990354665
+     ],
+     "completion": [
+      0.755532,
+      0.6996609990892466
+     ],
+     "inlay": [
+      0.391766,
+      0.49629500063019805
+     ],
+     "tokens": [
+      0.450087,
+      0.46763300088059623
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1186468
+    },
+    "companions": 0
+   }
+  ],
+  "model.vl keystroke": [
+   {
+    "diagnostics_ms": 553.8480870000058,
+    "diagnostics_cpu_ms": 410.0,
+    "first_publish_ms": 3.6335369986773003,
+    "instructions": 3011702725,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 7.8ms/7.8cpu lsp-analyze 301.2ms/300.7cpu lsp-index 32.3ms/32.3cpu lsp-landed 16.1ms/16.1cpu lsp-legs 1.2ms/1.2cpu legs 0"
+    ],
+    "all_published_ms": 553.8480870000058,
+    "all_published_cpu_ms": 410.0,
+    "files_republished": 1,
+    "cpu_ms": 420.0,
+    "settle_ms": 1011.7151069989632,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.6504669988062233,
+     "completion": 2.4773419991106493,
+     "inlay": 1.0334369999327464,
+     "tokens": 1.275881999390549
+    },
+    "settled": {
+     "hover": [
+      3.015291,
+      3.0701600007887464
+     ],
+     "completion": [
+      2.460503,
+      2.465345000018715
+     ],
+     "inlay": [
+      0.697793,
+      0.931931001105113
+     ],
+     "tokens": [
+      0.897125,
+      1.1824149987660348
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1220200
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 557.8373879998253,
+    "diagnostics_cpu_ms": 410.0,
+    "first_publish_ms": 557.8373879998253,
+    "instructions": 2988606156,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 11.1ms/11.1cpu lsp-analyze 312.9ms/312.5cpu lsp-index 30.7ms/30.7cpu lsp-landed 15.7ms/15.7cpu lsp-legs 0.9ms/0.9cpu legs 0"
+    ],
+    "all_published_ms": 557.8373879998253,
+    "all_published_cpu_ms": 410.0,
+    "files_republished": 1,
+    "cpu_ms": 430.0,
+    "settle_ms": 1059.3527250002808,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.7019979990873253,
+     "completion": 2.8852189989265753,
+     "inlay": 0.948671000514878,
+     "tokens": 1.2396709989843657
+    },
+    "settled": {
+     "hover": [
+      2.810167,
+      2.8133360010542674
+     ],
+     "completion": [
+      2.288525,
+      2.266404000693001
+     ],
+     "inlay": [
+      0.760023,
+      0.9905869992508087
+     ],
+     "tokens": [
+      0.828335,
+      1.1300800015305867
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1249068
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 537.65015800127,
+    "diagnostics_cpu_ms": 400.0,
+    "first_publish_ms": 537.65015800127,
+    "instructions": 2988549468,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.3ms/8.3cpu lsp-analyze 285.4ms/284.8cpu lsp-index 32.2ms/32.2cpu lsp-landed 16.1ms/16.1cpu lsp-legs 0.9ms/0.9cpu legs 0"
+    ],
+    "all_published_ms": 537.65015800127,
+    "all_published_cpu_ms": 400.0,
+    "files_republished": 1,
+    "cpu_ms": 420.0,
+    "settle_ms": 1039.1034639997088,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.0233269990276312,
+     "completion": 2.3835789997974643,
+     "inlay": 0.9366769991174806,
+     "tokens": 1.255481000043801
+    },
+    "settled": {
+     "hover": [
+      2.89819,
+      2.955650999865611
+     ],
+     "completion": [
+      2.176422,
+      2.187845999287674
+     ],
+     "inlay": [
+      0.68069,
+      0.9204409998346819
+     ],
+     "tokens": [
+      0.975086,
+      1.1926150000363123
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1249364
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 544.8094220009807,
+    "diagnostics_cpu_ms": 400.0,
+    "first_publish_ms": 544.8094220009807,
+    "instructions": 2988831191,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.0ms/8.0cpu lsp-analyze 291.5ms/290.2cpu lsp-index 35.5ms/35.5cpu lsp-landed 16.2ms/16.2cpu lsp-legs 0.9ms/0.9cpu legs 0"
+    ],
+    "all_published_ms": 544.8094220009807,
+    "all_published_cpu_ms": 400.0,
+    "files_republished": 1,
+    "cpu_ms": 410.0,
+    "settle_ms": 1046.273382000436,
+    "errors": 0,
+    "keystroke": {
+     "hover": 2.8272720010136254,
+     "completion": 2.3237090008478845,
+     "inlay": 1.0271179999108426,
+     "tokens": 1.2384719993860926
+    },
+    "settled": {
+     "hover": [
+      3.163427,
+      3.2182839986489853
+     ],
+     "completion": [
+      2.807867,
+      2.8324199993221555
+     ],
+     "inlay": [
+      0.751174,
+      0.9720070011098869
+     ],
+     "tokens": [
+      0.895124,
+      1.2045750008837786
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1250608
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 536.217499000486,
+    "diagnostics_cpu_ms": 380.0,
+    "first_publish_ms": 536.217499000486,
+    "instructions": 2988955012,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 10.4ms/10.4cpu lsp-analyze 288.5ms/287.6cpu lsp-index 34.2ms/34.2cpu lsp-landed 15.2ms/15.2cpu lsp-legs 0.9ms/0.9cpu legs 0"
+    ],
+    "all_published_ms": 536.217499000486,
+    "all_published_cpu_ms": 380.0,
+    "files_republished": 1,
+    "cpu_ms": 400.0,
+    "settle_ms": 1037.7490789996955,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.0538470000465168,
+     "completion": 2.603278000606224,
+     "inlay": 1.025518000460579,
+     "tokens": 1.2343250000412809
+    },
+    "settled": {
+     "hover": [
+      2.622099,
+      2.6631900000211317
+     ],
+     "completion": [
+      2.489685,
+      2.49647999953595
+     ],
+     "inlay": [
+      0.717212,
+      0.9348860003228765
+     ],
+     "tokens": [
+      0.847714,
+      1.148598001236678
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1250976
+    },
+    "companions": 0
+   }
+  ],
+  "model.vl keystroke, importers open": [
+   {
+    "diagnostics_ms": 2534.5054929985054,
+    "diagnostics_cpu_ms": 2380.0,
+    "first_publish_ms": 3.9172019987745443,
+    "instructions": 15887499126,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set 37/100 interface-moved - global-moved - unknown-interfaces - hot-world 1 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.6ms/6.6cpu lsp-analyze 1961.5ms/1957.1cpu lsp-index 119.4ms/119.4cpu lsp-landed 28.4ms/28.4cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 2542.216665999149,
+    "all_published_cpu_ms": 2390.0,
+    "files_republished": 4,
+    "cpu_ms": 2450.0,
+    "settle_ms": 3016.1942679987988,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.6707870003738208,
+     "completion": 2.474681999956374,
+     "inlay": 1.0941129985440057,
+     "tokens": 1.349452999420464
+    },
+    "settled": {
+     "hover": [
+      5.453792,
+      5.495838000570075
+     ],
+     "completion": [
+      2.786318,
+      2.8039469998475397
+     ],
+     "inlay": [
+      0.707172,
+      0.9527269994578091
+     ],
+     "tokens": [
+      0.919034,
+      1.1020330002793344
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1307564
+    },
+    "companions": 3
+   },
+   {
+    "diagnostics_ms": 2280.994921000456,
+    "diagnostics_cpu_ms": 2130.0,
+    "first_publish_ms": 2280.994921000456,
+    "instructions": 15888039678,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set 37/100 interface-moved - global-moved - unknown-interfaces - hot-world 1 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.8ms/6.8cpu lsp-analyze 1753.5ms/1749.9cpu lsp-index 83.3ms/83.3cpu lsp-landed 30.7ms/30.7cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 2289.041736001309,
+    "all_published_cpu_ms": 2140.0,
+    "files_republished": 4,
+    "cpu_ms": 2200.0,
+    "settle_ms": 2782.5030780004454,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.6226299998816103,
+     "completion": 2.551502999267541,
+     "inlay": 1.1425000011513475,
+     "tokens": 1.291421998757869
+    },
+    "settled": {
+     "hover": [
+      3.958358,
+      4.010110998933669
+     ],
+     "completion": [
+      4.024328,
+      4.152217999944696
+     ],
+     "inlay": [
+      0.750421,
+      0.9243160002370132
+     ],
+     "tokens": [
+      0.855207,
+      1.1576899996725842
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1330828
+    },
+    "companions": 3
+   },
+   {
+    "diagnostics_ms": 2155.29502499885,
+    "diagnostics_cpu_ms": 2010.0,
+    "first_publish_ms": 2155.29502499885,
+    "instructions": 15896508274,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set 37/100 interface-moved - global-moved - unknown-interfaces - hot-world 1 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.7ms/6.7cpu lsp-analyze 1649.9ms/1645.5cpu lsp-index 98.6ms/98.7cpu lsp-landed 27.8ms/27.8cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 2163.325599998643,
+    "all_published_cpu_ms": 2020.0,
+    "files_republished": 4,
+    "cpu_ms": 2060.0,
+    "settle_ms": 2656.7649849985173,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.8897189988347236,
+     "completion": 2.451151000059326,
+     "inlay": 0.9407109992025653,
+     "tokens": 1.3660830009030178
+    },
+    "settled": {
+     "hover": [
+      3.325376,
+      3.3670510001684306
+     ],
+     "completion": [
+      2.339425,
+      2.3572499994770624
+     ],
+     "inlay": [
+      0.701752,
+      0.9578870012774132
+     ],
+     "tokens": [
+      0.972945,
+      1.1850149985548342
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1345600
+    },
+    "companions": 3
+   },
+   {
+    "diagnostics_ms": 2219.5040130009147,
+    "diagnostics_cpu_ms": 2060.0,
+    "first_publish_ms": 2219.5040130009147,
+    "instructions": 15889581681,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set 37/100 interface-moved - global-moved - unknown-interfaces - hot-world 1 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.6ms/6.6cpu lsp-analyze 1700.1ms/1696.1cpu lsp-index 89.6ms/89.6cpu lsp-landed 37.1ms/37.1cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 2227.602733000822,
+    "all_published_cpu_ms": 2070.0,
+    "files_republished": 4,
+    "cpu_ms": 2140.0,
+    "settle_ms": 2720.8717280009296,
+    "errors": 0,
+    "keystroke": {
+     "hover": 4.562566999084083,
+     "completion": 2.542463000281714,
+     "inlay": 0.9633570007281378,
+     "tokens": 1.6482280007039662
+    },
+    "settled": {
+     "hover": [
+      6.348088,
+      6.432658001358504
+     ],
+     "completion": [
+      6.144127,
+      6.175161999635748
+     ],
+     "inlay": [
+      0.720223,
+      0.987466000879067
+     ],
+     "tokens": [
+      1.112679,
+      1.4882350005791523
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1348424
+    },
+    "companions": 3
+   },
+   {
+    "diagnostics_ms": 2256.6375550013618,
+    "diagnostics_cpu_ms": 2120.0,
+    "first_publish_ms": 2256.6375550013618,
+    "instructions": 15918623260,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set 37/100 interface-moved - global-moved - unknown-interfaces - hot-world 1 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.6ms/6.6cpu lsp-analyze 1745.4ms/1740.9cpu lsp-index 84.9ms/84.9cpu lsp-landed 31.1ms/31.1cpu lsp-legs 0.4ms/0.4cpu legs 0"
+    ],
+    "all_published_ms": 2264.897124001436,
+    "all_published_cpu_ms": 2130.0,
+    "files_republished": 4,
+    "cpu_ms": 2170.0,
+    "settle_ms": 2758.297059001052,
+    "errors": 0,
+    "keystroke": {
+     "hover": 3.714705000675167,
+     "completion": 2.6488050007174024,
+     "inlay": 0.9503149994998239,
+     "tokens": 1.3762239996140124
+    },
+    "settled": {
+     "hover": [
+      4.502716,
+      4.66964299994288
+     ],
+     "completion": [
+      3.921737,
+      3.951381999286241
+     ],
+     "inlay": [
+      0.696761,
+      0.9308509997936198
+     ],
+     "tokens": [
+      0.834636,
+      1.1410690003685886
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1349328
+    },
+    "companions": 3
+   }
+  ],
+  "css keystroke": [
+   {
+    "diagnostics_ms": 1474.8281120009779,
+    "diagnostics_cpu_ms": 1330.0,
+    "first_publish_ms": 4.075595999893267,
+    "instructions": 7955672044,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.2ms/6.2cpu lsp-analyze 1147.9ms/1147.4cpu lsp-index 73.7ms/73.6cpu lsp-landed 21.0ms/21.0cpu lsp-legs 0.2ms/0.2cpu legs 0"
+    ],
+    "all_published_ms": 1474.8281120009779,
+    "all_published_cpu_ms": 1330.0,
+    "files_republished": 1,
+    "cpu_ms": 1350.0,
+    "settle_ms": 1912.1676989998377,
+    "errors": 0,
+    "keystroke": {
+     "hover": 4.091657001481508,
+     "completion": 1.6361830003006617,
+     "inlay": 0.5881050001335097,
+     "tokens": 0.4063809992658207
+    },
+    "settled": {
+     "hover": [
+      2.773777,
+      2.8234189994691405
+     ],
+     "completion": [
+      1.274453,
+      1.5275709993147757
+     ],
+     "inlay": [
+      0.510279,
+      0.6169560001580976
+     ],
+     "tokens": [
+      0.378117,
+      0.38148699968587607
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1425276
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1290.2351849988918,
+    "diagnostics_cpu_ms": 1150.0,
+    "first_publish_ms": 2.8893629987578606,
+    "instructions": 7509685072,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.6ms/6.6cpu lsp-analyze 997.1ms/996.7cpu lsp-index 60.4ms/60.4cpu lsp-landed 20.6ms/20.6cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 1290.2351849988918,
+    "all_published_cpu_ms": 1150.0,
+    "files_republished": 1,
+    "cpu_ms": 1170.0,
+    "settle_ms": 1710.617374999856,
+    "errors": 0,
+    "keystroke": {
+     "hover": 2.9122230007487815,
+     "completion": 1.91015000018524,
+     "inlay": 0.6260049995034933,
+     "tokens": 0.44849700134363957
+    },
+    "settled": {
+     "hover": [
+      3.110923,
+      3.1546499994874466
+     ],
+     "completion": [
+      1.575918,
+      1.9018509992747568
+     ],
+     "inlay": [
+      0.52307,
+      0.593814000239945
+     ],
+     "tokens": [
+      0.368707,
+      0.3648370002338197
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1427996
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1383.5888559988234,
+    "diagnostics_cpu_ms": 1230.0,
+    "first_publish_ms": 2.7474809994600946,
+    "instructions": 7513290850,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 8.0ms/8.0cpu lsp-analyze 1065.0ms/1064.8cpu lsp-index 80.7ms/80.7cpu lsp-landed 27.7ms/27.8cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 1383.5888559988234,
+    "all_published_cpu_ms": 1230.0,
+    "files_republished": 1,
+    "cpu_ms": 1250.0,
+    "settle_ms": 1810.6910139995307,
+    "errors": 0,
+    "keystroke": {
+     "hover": 2.757080999799655,
+     "completion": 1.6465379994770046,
+     "inlay": 0.612117999480688,
+     "tokens": 0.4169219992036233
+    },
+    "settled": {
+     "hover": [
+      2.450853,
+      2.497612000297522
+     ],
+     "completion": [
+      1.308011,
+      1.501020000432618
+     ],
+     "inlay": [
+      0.544079,
+      0.774513000578736
+     ],
+     "tokens": [
+      0.378827,
+      0.3758220009331126
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1430960
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1360.1779689997784,
+    "diagnostics_cpu_ms": 1210.0,
+    "first_publish_ms": 2.8971239989914466,
+    "instructions": 7512524755,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 6.4ms/6.4cpu lsp-analyze 1063.8ms/1059.3cpu lsp-index 65.1ms/65.1cpu lsp-landed 21.8ms/21.8cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 1360.1779689997784,
+    "all_published_cpu_ms": 1210.0,
+    "files_republished": 1,
+    "cpu_ms": 1230.0,
+    "settle_ms": 1810.952083000302,
+    "errors": 0,
+    "keystroke": {
+     "hover": 2.9454739997163415,
+     "completion": 1.7324589989584638,
+     "inlay": 0.6481309992523165,
+     "tokens": 0.39979100074560847
+    },
+    "settled": {
+     "hover": [
+      2.432042,
+      2.480974000718561
+     ],
+     "completion": [
+      1.339301,
+      1.4880710004945286
+     ],
+     "inlay": [
+      0.517168,
+      0.6073810000088997
+     ],
+     "tokens": [
+      0.364806,
+      0.3684309995151125
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1430972
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 1344.193783999799,
+    "diagnostics_cpu_ms": 1200.0,
+    "first_publish_ms": 2.883478000512696,
+    "instructions": 7511958630,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 10.2ms/10.2cpu lsp-analyze 1053.5ms/1052.8cpu lsp-index 59.0ms/59.0cpu lsp-landed 21.3ms/21.3cpu lsp-legs 0.3ms/0.3cpu legs 0"
+    ],
+    "all_published_ms": 1344.193783999799,
+    "all_published_cpu_ms": 1200.0,
+    "files_republished": 1,
+    "cpu_ms": 1220.0,
+    "settle_ms": 1811.6057909992378,
+    "errors": 0,
+    "keystroke": {
+     "hover": 2.9075380007270724,
+     "completion": 1.5954370010149432,
+     "inlay": 0.6803059986850712,
+     "tokens": 0.42596200000843965
+    },
+    "settled": {
+     "hover": [
+      2.544391,
+      2.717342000323697
+     ],
+     "completion": [
+      1.541468,
+      1.7490200007159729
+     ],
+     "inlay": [
+      0.510457,
+      0.6155600003694417
+     ],
+     "tokens": [
+      0.391127,
+      0.3864469999825815
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1431008
+    },
+    "companions": 0
+   }
+  ],
+  "parse break": [
+   {
+    "diagnostics_ms": 2372.374315000343,
+    "diagnostics_cpu_ms": 2230.0,
+    "first_publish_ms": 7.507127000280889,
+    "instructions": 14849682767,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 12.2ms/12.2cpu lsp-analyze 1972.7ms/1972.3cpu lsp-index 110.0ms/109.9cpu lsp-landed 33.7ms/33.7cpu lsp-legs 3.0ms/3.0cpu legs 0"
+    ],
+    "all_published_ms": 2372.374315000343,
+    "all_published_cpu_ms": 2230.0,
+    "files_republished": 1,
+    "cpu_ms": 2240.0,
+    "settle_ms": 2827.1880200009036,
+    "errors": 1,
+    "keystroke": {
+     "hover": 7.451317000231938,
+     "completion": 3.7021169991930947,
+     "inlay": 6.442410000090604,
+     "tokens": 2.1526860000449233
+    },
+    "settled": {
+     "hover": [
+      6.404768,
+      6.485498999609263
+     ],
+     "completion": [
+      3.895317,
+      3.852693998851464
+     ],
+     "inlay": [
+      1.288253,
+      1.7629249996389262
+     ],
+     "tokens": [
+      1.157399,
+      1.7111629986175103
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1406780
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2188.6663069999486,
+    "diagnostics_cpu_ms": 2040.0,
+    "first_publish_ms": 5.662583998855553,
+    "instructions": 14371643823,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 20.0ms/20.0cpu lsp-analyze 1799.9ms/1798.1cpu lsp-index 100.2ms/100.2cpu lsp-landed 28.8ms/28.8cpu lsp-legs 3.3ms/3.3cpu legs 0"
+    ],
+    "all_published_ms": 2188.6663069999486,
+    "all_published_cpu_ms": 2040.0,
+    "files_republished": 1,
+    "cpu_ms": 2060.0,
+    "settle_ms": 2620.0373959982244,
+    "errors": 1,
+    "keystroke": {
+     "hover": 5.639832999804639,
+     "completion": 3.8638189998891903,
+     "inlay": 1.6435920006188098,
+     "tokens": 2.1333000004233327
+    },
+    "settled": {
+     "hover": [
+      6.002913,
+      6.033732999640051
+     ],
+     "completion": [
+      4.403856,
+      4.361090999736916
+     ],
+     "inlay": [
+      1.258162,
+      1.8493520001356956
+     ],
+     "tokens": [
+      1.12821,
+      1.712139001028845
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1475364
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2263.7053369999194,
+    "diagnostics_cpu_ms": 2130.0,
+    "first_publish_ms": 5.792169999040198,
+    "instructions": 14373407724,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 14.2ms/14.2cpu lsp-analyze 1908.6ms/1905.7cpu lsp-index 80.6ms/80.6cpu lsp-landed 30.1ms/30.1cpu lsp-legs 3.1ms/3.1cpu legs 0"
+    ],
+    "all_published_ms": 2263.7053369999194,
+    "all_published_cpu_ms": 2130.0,
+    "files_republished": 1,
+    "cpu_ms": 2140.0,
+    "settle_ms": 2721.2392569999793,
+    "errors": 1,
+    "keystroke": {
+     "hover": 5.766268999650492,
+     "completion": 3.911243999027647,
+     "inlay": 1.6813239999464713,
+     "tokens": 2.844230000846437
+    },
+    "settled": {
+     "hover": [
+      5.906872,
+      5.961991000731359
+     ],
+     "completion": [
+      3.937017,
+      3.893305000019609
+     ],
+     "inlay": [
+      1.170459,
+      1.74306400003843
+     ],
+     "tokens": [
+      1.179627,
+      1.7547050010762177
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1438484
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2241.7468860003282,
+    "diagnostics_cpu_ms": 2110.0,
+    "first_publish_ms": 6.084052000005613,
+    "instructions": 14375847337,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 16.2ms/16.2cpu lsp-analyze 1880.8ms/1880.0cpu lsp-index 84.7ms/84.7cpu lsp-landed 28.0ms/28.0cpu lsp-legs 3.1ms/3.1cpu legs 0"
+    ],
+    "all_published_ms": 2241.7468860003282,
+    "all_published_cpu_ms": 2110.0,
+    "files_republished": 1,
+    "cpu_ms": 2130.0,
+    "settle_ms": 2721.7035360008595,
+    "errors": 1,
+    "keystroke": {
+     "hover": 6.245914999453817,
+     "completion": 3.789594999034307,
+     "inlay": 1.7375110001012217,
+     "tokens": 2.528115001041442
+    },
+    "settled": {
+     "hover": [
+      5.742254,
+      5.812958999740658
+     ],
+     "completion": [
+      4.481937,
+      4.443118001290713
+     ],
+     "inlay": [
+      1.249801,
+      1.8155410016333917
+     ],
+     "tokens": [
+      1.19921,
+      1.8319709997740574
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1477368
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2202.774720999514,
+    "diagnostics_cpu_ms": 2060.0,
+    "first_publish_ms": 5.732396000894369,
+    "instructions": 14373578411,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 14.1ms/14.1cpu lsp-analyze 1839.2ms/1835.7cpu lsp-index 83.7ms/83.7cpu lsp-landed 30.1ms/30.1cpu lsp-legs 3.8ms/3.8cpu legs 0"
+    ],
+    "all_published_ms": 2202.774720999514,
+    "all_published_cpu_ms": 2060.0,
+    "files_republished": 1,
+    "cpu_ms": 2070.0,
+    "settle_ms": 2620.6906540010095,
+    "errors": 1,
+    "keystroke": {
+     "hover": 5.684634999852278,
+     "completion": 3.630252000220935,
+     "inlay": 1.739024999551475,
+     "tokens": 2.281967999806511
+    },
+    "settled": {
+     "hover": [
+      5.712589,
+      5.762947001130669
+     ],
+     "completion": [
+      4.171782,
+      4.148284999246243
+     ],
+     "inlay": [
+      1.17912,
+      1.9937500001105946
+     ],
+     "tokens": [
+      1.251031,
+      1.820067000153358
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1440188
+    },
+    "companions": 0
+   }
+  ],
+  "parse repair": [
+   {
+    "diagnostics_ms": 2196.613909000007,
+    "diagnostics_cpu_ms": 2050.0,
+    "first_publish_ms": 5.653768999763997,
+    "instructions": 14858940103,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 20.6ms/20.4cpu lsp-analyze 1799.2ms/1798.5cpu lsp-index 90.4ms/90.4cpu lsp-landed 45.0ms/45.0cpu lsp-legs 3.1ms/3.1cpu legs 0"
+    ],
+    "all_published_ms": 2196.613909000007,
+    "all_published_cpu_ms": 2050.0,
+    "files_republished": 1,
+    "cpu_ms": 2070.0,
+    "settle_ms": 2620.100000000093,
+    "errors": 0,
+    "keystroke": {
+     "hover": 5.656559000271955,
+     "completion": 3.5911539998778608,
+     "inlay": 1.720632999422378,
+     "tokens": 2.0417830000951653
+    },
+    "settled": {
+     "hover": [
+      5.93222,
+      5.998259999614675
+     ],
+     "completion": [
+      4.153445,
+      4.106767999473959
+     ],
+     "inlay": [
+      1.260052,
+      1.8245409992232453
+     ],
+     "tokens": [
+      1.23611,
+      1.7551839991938323
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1419860
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2377.1389169996837,
+    "diagnostics_cpu_ms": 2230.0,
+    "first_publish_ms": 5.676020999089815,
+    "instructions": 14871793298,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 19.1ms/19.1cpu lsp-analyze 1959.1ms/1956.9cpu lsp-index 90.5ms/90.5cpu lsp-landed 50.9ms/50.9cpu lsp-legs 4.3ms/4.3cpu legs 0"
+    ],
+    "all_published_ms": 2377.1389169996837,
+    "all_published_cpu_ms": 2230.0,
+    "files_republished": 1,
+    "cpu_ms": 2250.0,
+    "settle_ms": 2821.315916000458,
+    "errors": 0,
+    "keystroke": {
+     "hover": 5.695021000065026,
+     "completion": 4.096217999176588,
+     "inlay": 1.9616179997683503,
+     "tokens": 2.1102250011608703
+    },
+    "settled": {
+     "hover": [
+      6.509515,
+      6.564326999068726
+     ],
+     "completion": [
+      3.872317,
+      3.8259539996943204
+     ],
+     "inlay": [
+      1.187211,
+      1.7928849993040785
+     ],
+     "tokens": [
+      1.18731,
+      1.8384959985269234
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1437448
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2389.440270000705,
+    "diagnostics_cpu_ms": 2260.0,
+    "first_publish_ms": 5.719791999581503,
+    "instructions": 14875336479,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 19.5ms/19.5cpu lsp-analyze 1957.8ms/1956.9cpu lsp-index 88.4ms/88.4cpu lsp-landed 56.2ms/56.2cpu lsp-legs 3.6ms/3.6cpu legs 0"
+    ],
+    "all_published_ms": 2389.440270000705,
+    "all_published_cpu_ms": 2260.0,
+    "files_republished": 1,
+    "cpu_ms": 2260.0,
+    "settle_ms": 2821.8988660009927,
+    "errors": 0,
+    "keystroke": {
+     "hover": 5.6926910001493525,
+     "completion": 4.328675999204279,
+     "inlay": 1.671746000283747,
+     "tokens": 2.4068699985946296
+    },
+    "settled": {
+     "hover": [
+      5.897609,
+      5.93310600015684
+     ],
+     "completion": [
+      3.901178,
+      3.8288649993774015
+     ],
+     "inlay": [
+      1.551596,
+      2.172317001168267
+     ],
+     "tokens": [
+      1.18409,
+      1.7214390009030467
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1477356
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2304.6855650009093,
+    "diagnostics_cpu_ms": 2170.0,
+    "first_publish_ms": 5.611686001429916,
+    "instructions": 14861820886,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 19.1ms/19.0cpu lsp-analyze 1881.4ms/1880.6cpu lsp-index 88.0ms/88.0cpu lsp-landed 49.3ms/49.3cpu lsp-legs 3.2ms/3.2cpu legs 0"
+    ],
+    "all_published_ms": 2304.6855650009093,
+    "all_published_cpu_ms": 2170.0,
+    "files_republished": 1,
+    "cpu_ms": 2180.0,
+    "settle_ms": 2720.8340560009674,
+    "errors": 0,
+    "keystroke": {
+     "hover": 5.581864999840036,
+     "completion": 3.8852859997859923,
+     "inlay": 2.1349260005081305,
+     "tokens": 1.982353000130388
+    },
+    "settled": {
+     "hover": [
+      5.610605,
+      5.656019999150885
+     ],
+     "completion": [
+      4.16879,
+      4.127629999857163
+     ],
+     "inlay": [
+      1.21324,
+      1.807966000342276
+     ],
+     "tokens": [
+      1.21158,
+      1.8194889998994768
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1439716
+    },
+    "companions": 0
+   },
+   {
+    "diagnostics_ms": 2358.0823470001633,
+    "diagnostics_cpu_ms": 2220.0,
+    "first_publish_ms": 6.052932998500182,
+    "instructions": 14862341730,
+    "analyses": 1,
+    "phase": [
+     "[vilan phase] hot-set - interface-moved - global-moved - unknown-interfaces - hot-world 0 hot-refusal - resolve-deferred 0 prefix-world 0 prefix-refusal -",
+     "[vilan phase] lsp-context 19.4ms/19.4cpu lsp-analyze 1941.5ms/1940.7cpu lsp-index 90.2ms/90.2cpu lsp-landed 45.7ms/45.7cpu lsp-legs 3.1ms/3.1cpu legs 0"
+    ],
+    "all_published_ms": 2358.0823470001633,
+    "all_published_cpu_ms": 2220.0,
+    "files_republished": 1,
+    "cpu_ms": 2240.0,
+    "settle_ms": 2821.5762639993045,
+    "errors": 0,
+    "keystroke": {
+     "hover": 6.0753839989047265,
+     "completion": 4.07590299982985,
+     "inlay": 1.63211199833313,
+     "tokens": 1.9999989999632817
+    },
+    "settled": {
+     "hover": [
+      5.856049,
+      5.845178999152267
+     ],
+     "completion": [
+      4.010238,
+      3.9642369993089233
+     ],
+     "inlay": [
+      1.22493,
+      1.84616700062179
+     ],
+     "tokens": [
+      1.127268,
+      1.6859389997989638
+     ]
+    },
+    "memory": {
+     "VmHWM": 2063852,
+     "VmRSS": 1455636
+    },
+    "companions": 0
+   }
+  ]
+ },
+ "skipped": [],
+ "skipped_reasons": {}
+}
