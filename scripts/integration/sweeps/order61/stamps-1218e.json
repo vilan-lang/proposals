@@ -1,0 +1,4 @@
+{"prefix": "- 2026-12-18 (the integrator): ", "stamps": {
+"B794": "THIRD SIGHTING the same day: CI run 50381904181 on next 68af01527 (first attempt), `an_animation_at_60_hz_leaves_nodes_loop_free`: `idle, 47 pumps in 2 s` (idle CPU 18.8 ms, no frames). Three sightings in about ten runs of the gfx job, each between 39 and 47 pumps in the 2 s idle window, at both display rates. It is now the main cause of red CI attempts on `next` (three of the last four pushes needed a re-run of the gfx job, two of them for this). Priority raised by the integrator: instrument the idle window (what woke each pump) before anything else lands on the addon.",
+"F205": "The Windows pin's fix is pushed: next 68af01527; on CI run 50381904181 all four windows test shards are green."
+}}
