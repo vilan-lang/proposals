@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-18 (the integrator): ",
+ "stamps": {
+  "F197": "S4 MERGED into next locally @f5139be83; not pushed. The full suite on 8a3ed6724 passed 12248 of 12251; the three reds were bookkeeping the slice owed, fixed in 0ef19fd38 and rerun green with their neighbours (the suite was NOT run again whole): the new `dev_host` tests drive a live `--watch` session and were outside nextest's `watch-rounds` group, and the native guide's new section is one more anchor in the mdBook golden (two tests read it). The lane's brief did not list `build_hooks`, `markdown_golden` or the language server's `book_sync`: a lane that adds docs headings or watch tests must run them."
+ }
+}
