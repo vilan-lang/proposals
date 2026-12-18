@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "id": "B794",
+   "section": "B",
+   "title": "The node addon's pacing test saw 41 pumps in two idle seconds where it allows 3, once on CI",
+   "kind": "bug (a test flake or an idle wake nobody has explained; seen once)",
+   "discussion": "CI run 50311171247 on next 5ca424484, 2026-12-18: the gfx job's second attempt (its first was B793)",
+   "status": "open",
+   "area": "crates/vilan-rt-gfx-node/tests/node.rs (`animation_leaves_the_loop_free`), tests/js/pacing.cjs (the idle measurement), src/driver.rs (`prepare`, `schedule`)",
+   "body": "WHAT HAPPENED. `an_animation_at_60_hz_leaves_nodes_loop_free` failed on `idle, 41 pumps in 2 s`. Everything else in the report was in bounds: `\"animating\":{\"roundTripMs\":{\"median\":0.13},\"timerLatenessMs\":{\"median\":0.29,\"p90\":2.61},\"framesPerSecond\":59.7}`, `\"idle\":{\"pumps\":41,\"frames\":0,\"cpuMs\":25}`. The driver stops the animation, closes its socket pair, sleeps 2.5 s, then counts pumps over 2 s; the bound is 3.\n\nWHAT IS KNOWN. With a window-system descriptor (X11 here) the prepare handle pumps on EVERY turn of node's loop, so the count is the number of times node's loop woke in those two seconds: about one every 49 ms. No frame was drawn. The host's own wakes after a present (`PresentDrain::STEPS`) end 2048 ms after the last present and are at most eight, so they do not explain 41. The same test passed on the first attempt of the same run, on every local run of the gfx leg that day, and in five local stress rounds.\n\nWHAT IS NOT KNOWN. What woke the loop: events on the X connection, a timer of the driver's, or a handle of node's own. The report does not say, and nothing was reproduced.\n\nOPTIONS. (a) Have the idle measurement report what woke each pump (the descriptor, the timer, the waker, or none of them: another handle's turn), so the next sighting names its cause; cheap, test-only switches. (b) Loosen the bound; hides a real idle wake if there is one. (c) Wait for a second sighting. RECOMMENDED: (a) now, since idle cost is something the dev host promises (F197) and the count alone cannot be diagnosed."
+  }
+ ]
+}

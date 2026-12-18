@@ -122,6 +122,7 @@
 | [B790](items/B790.md) | A call argument's parameter type never reaches an `if` or `match` written in that argument as its expected type: `take(match c { true => 2, false => 1 })` is refused for an `f64` parameter, and two struct arms are refused for a `dyn` parameter | bug (inference; expected types at argument positions) | found by lane literal-arms while fixing B788 (2026-12-14); the second, separate cause behind the owner's report |
 | [B792](items/B792.md) | Closing one of several windows while a text input in it has the keyboard leaves that input's caret timer running for as long as the program does | bug (std::ui; a wasted wake, twice a second) | read from the code while fixing the node dev host's freeze, 2026-12-17; not measured |
 | [B793](items/B793.md) | A GPU window test can see xvfb-run's own exit code 5 in place of the program's: the wrapper's cleanup failed once on CI, with no message from rm | bug (test harness; a flake, seen once) | CI run 50201313162 on next e47f834fe, 2026-12-18: the gfx job red on its first attempt, green on the re-run of the same commit |
+| [B794](items/B794.md) | The node addon's pacing test saw 41 pumps in two idle seconds where it allows 3, once on CI | bug (a test flake or an idle wake nobody has explained; seen once) | CI run 50311171247 on next 5ca424484, 2026-12-18: the gfx job's second attempt (its first was B793) |
 
 ## C. Memory model
 
