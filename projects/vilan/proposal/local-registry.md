@@ -2,7 +2,7 @@
 
 Status: RULED 2026-12-18. The owner accepted the six recommendations of tracker
 F205 ("Recs accepted for the registry") and added one: a package can be added
-from a GitHub URL. They are rulings R1 to R7 in section 9. Nothing is built.
+from a GitHub URL. They are rulings R1 to R7 in section 9; R8 (the optional `.git` suffix) followed the same day. Nothing is built.
 Written from the source as of next @9442da90.
 
 ## 0. The answer up front
@@ -249,6 +249,8 @@ recorded and printed at the add.
 - **R6.** In a workspace a registry dependency is declared like a path one, and
   `project = true` inherits it.
 - **R7.** `vilan registry add` takes a GitHub URL (section 5.2).
+- **R8.** The `.git` suffix on a repository URL is optional ("Agreed, keep the
+  suffix optional"), as for git dependencies today.
 
 ## 10. Decided in the paper, the owner may overrule
 
@@ -257,5 +259,3 @@ recorded and printed at the add.
 - An entry's source is recorded beside it, and an `add` replaces only its own
   entry (section 5.4).
 - lucide's first version is `0.1.0`.
-- The `.git` suffix on a repository URL is accepted and not required
-  (section 5.2), as for git dependencies today.
