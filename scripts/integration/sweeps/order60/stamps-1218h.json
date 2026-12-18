@@ -1,0 +1,6 @@
+{
+ "prefix": "- 2026-12-18 (the integrator): ",
+ "stamps": {
+  "F197": "S5 PUSHED on next @b30cd32a4 on the owner's word, with a release dry run. CI run 50217342526 GREEN 16/16 (the Windows shards ran install.ps1's tests). DRY RUN 50217347125: both Linux legs GREEN end to end (the manylinux build on x86_64 and on the arm runner, the glibc floor check, the package, the smoke of the unpacked musl `vilan` with the glibc addon); the arm macOS leg RED on the build-path check after a good addon build, because a cdylib's install name on macOS is the path it was linked at and no remap reaches it; the x86_64 macOS leg and the Windows leg CANCELLED mid-build by the matrix's fail-fast, so they are still unproven. Fixed, merged locally @5ca424484, not pushed: the install name is set to the file's own name and the library signed again ad hoc; the build matrix turns fail-fast off; the path check prints where a path is. Only release.yml changed; the 83 tests that read it pass. The fix itself can only be proven by another dry run."
+ }
+}
